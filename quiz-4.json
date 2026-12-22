@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "quizzes": [
+    {
+      "id": "2ef64b4e-d487-4475-9a81-2a9150f9c857",
+      "deck": {
+        "title": "Quiz 4",
+        "seconds": 45,
+        "questions": [
+          {
+            "type": "single",
+            "genre": "Maths",
+            "text": "A rectangle has a perimeter of 30 cm. Its length is 9 cm. What is its width?",
+            "options": [],
+            "correct": 0,
+            "acceptedAnswers": [
+              "6",
+              "6 cm",
+              "6cm"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Maths",
+            "text": "What is three quarters of 64?",
+            "options": [
+              "40",
+              "48",
+              "52",
+              "56"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Maths",
+            "text": "A £24 game is 25% off. What is its new price?",
+            "options": [
+              "£16",
+              "£18",
+              "£20",
+              "£22"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Maths",
+            "text": "What comes next: 2, 5, 11, 23, ...?",
+            "options": [
+              "35",
+              "46",
+              "47",
+              "48"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "In standard tennis scoring, what comes after deuce if a player wins the next point?",
+            "options": [
+              "Game",
+              "Advantage",
+              "Match point",
+              "Tie-break"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "In rugby union, how many points is a successful conversion worth?",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "5"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "In snooker, which coloured ball is worth seven points?",
+            "options": [
+              "Blue",
+              "Pink",
+              "Black",
+              "Green"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "History",
+            "text": "In which year did humans first land on the Moon?",
+            "options": [
+              "1959",
+              "1965",
+              "1969",
+              "1972"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "History",
+            "text": "Who was the first woman to receive a Nobel Prize?",
+            "options": [
+              "Ada Lovelace",
+              "Marie Curie",
+              "Florence Nightingale",
+              "Rosalind Franklin"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "map",
+            "genre": "Geography",
+            "text": "Find Japan on the map.",
+            "options": [],
+            "correct": 0,
+            "country": "392",
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Geography",
+            "text": "Which country has territory in both Europe and Asia?",
+            "options": [
+              "Peru",
+              "Japan",
+              "Türkiye",
+              "Morocco"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Science",
+            "text": "Pure water at 25°C has roughly what pH?",
+            "options": [
+              "3",
+              "5",
+              "7",
+              "9"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Science",
+            "text": "In an animal cell, which structure releases most of the energy it uses?",
+            "options": [
+              "Nucleus",
+              "Mitochondria",
+              "Cell membrane",
+              "Ribosome"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "picture",
+            "genre": "Logos",
+            "text": "Which web browser uses this logo?",
+            "options": [
+              "Chrome",
+              "Firefox",
+              "Safari",
+              "Edge"
+            ],
+            "correct": 1,
+            "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Firefox_logo%2C_2019.svg",
+            "answerType": "multiple",
+            "points": 1
+          }
+        ]
+      },
+      "createdAt": "2026-12-22T12:33:16.782936Z",
+      "addedAt": "2026-12-22T12:33:16.782936Z"
+    }
+  ],
+  "activeId": "2ef64b4e-d487-4475-9a81-2a9150f9c857"
+}
