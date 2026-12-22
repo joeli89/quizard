@@ -1,11 +1,11 @@
 'use client';
-import {useState} from 'react';
+import {useId,useState} from 'react';
 import {Check,Trash2} from 'lucide-react';
 import countries from '../lib/countries.json';
 import type {Question,QuestionType} from '../lib/quiz';
 import {CountryMap} from './country-map';
-export function QuestionEditor({question:q,patch,onRemove,canRemove}:{question:Question,patch:(q:Partial<Question>)=>void,onRemove:()=>void,canRemove:boolean}){
- const type=q.type??'multiple';const answerType=type==='picture'?(q.answerType??'multiple'):type;const [uploading,setUploading]=useState<number|null>(null),[error,setError]=useState('');
+export function QuestionEditor({question:q,genres,patch,onRemove,canRemove}:{question:Question,genres:string[],patch:(q:Partial<Question>)=>void,onRemove:()=>void,canRemove:boolean}){
+ const type=q.type??'multiple';const answerType=type==='picture'?(q.answerType??'multiple'):type;const genreListId=useId();const [uploading,setUploading]=useState<number|null>(null),[error,setError]=useState('');
  async function upload(file:File,index:number){
  setUploading(index);setError('');
  try{
@@ -16,7 +16,7 @@ export function QuestionEditor({question:q,patch,onRemove,canRemove}:{question:Q
  }
  return <div className="question-editor">
  <label>Question type<select value={type} onChange={e=>patch({type:e.target.value as QuestionType,acceptedAnswers:q.acceptedAnswers??[''],images:q.images??['','','',''],country:q.country??'',answerType:q.answerType??'multiple',imageUrl:q.imageUrl??''})}><option value="multiple">Multiple choice</option><option value="single">Single answer</option><option value="image">Select image</option><option value="picture">Image question</option><option value="map">Map</option></select></label>
- <div className="question-settings"><label>Round / genre<input value={q.genre} maxLength={80} onChange={e=>patch({genre:e.target.value})}/></label><label>Points<input type="number" min={1} max={100} step={1} value={q.points??1} onChange={e=>patch({points:e.target.value===''?0:Number(e.target.value)})}/></label></div>
+ <div className="question-settings"><label>Genre<input value={q.genre} list={genreListId} maxLength={80} placeholder="e.g. Music" onChange={e=>patch({genre:e.target.value})}/><datalist id={genreListId}>{genres.map(genre=><option key={genre} value={genre}/>)}</datalist><small>Use an existing genre or type a new one.</small></label><label>Points<input type="number" min={1} max={100} step={1} value={q.points??1} onChange={e=>patch({points:e.target.value===''?0:Number(e.target.value)})}/></label></div>
  <label>Question<textarea value={q.text} maxLength={500} onChange={e=>patch({text:e.target.value})}/></label>
  {type==='picture'&&<div className="picture-editor"><label>Question image<small>Shown on the host screen and phones.</small></label>{q.imageUrl&&<img className="picture-preview" src={q.imageUrl} alt="Question image preview" referrerPolicy="no-referrer"/>}<label className="upload-label">{uploading===-1?'Uploading…':'Upload image'}<input aria-label="Upload question image" type="file" accept="image/png,image/jpeg,image/webp" disabled={uploading!==null} onChange={e=>{const f=e.target.files?.[0];if(f)void upload(f,-1);e.target.value=''}}/></label><input aria-label="Question image URL" type="url" placeholder="Or paste an image URL" value={q.imageUrl||''} disabled={uploading!==null} onChange={e=>patch({imageUrl:e.target.value})}/>{error&&<p className="field-error" role="alert">{error}</p>}<label>Answer format<select value={q.answerType??'multiple'} onChange={e=>patch({answerType:e.target.value as 'multiple'|'single'})}><option value="multiple">Multiple choice</option><option value="single">Single answer</option></select></label></div>}
  {answerType==='single'?<label>Accepted answers<textarea className="accepted-answers" value={(q.acceptedAnswers||['']).join('\n')} onChange={e=>patch({acceptedAnswers:e.target.value.split('\n')})} placeholder={'Helsinki\nHelsingfors'}/><small>One answer per line. Case and extra spaces are ignored.</small></label>:
