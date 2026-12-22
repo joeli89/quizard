@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "quizzes": [
+    {
+      "id": "532011e0-bb32-4f2f-9394-65f76dd21074",
+      "deck": {
+        "title": "Quiz Three",
+        "seconds": 30,
+        "questions": [
+          {
+            "type": "multiple",
+            "genre": "Maths",
+            "text": "What is 25% of 80?",
+            "options": [
+              "10",
+              "20",
+              "25",
+              "40"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "Maths",
+            "text": "A train leaves at 14:35 and arrives at 15:20. How many minutes is the journey?",
+            "options": [],
+            "correct": 0,
+            "acceptedAnswers": [
+              "45",
+              "45 minutes"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Maths",
+            "text": "What is 12 × 8?",
+            "options": [
+              "88",
+              "96",
+              "108",
+              "112"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "How many players from one basketball team are on the court at once?",
+            "options": [
+              "Four",
+              "Five",
+              "Six",
+              "Seven"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "In football, what is a hat-trick?",
+            "options": [
+              "Three goals by one player in a match",
+              "Three goals by one team",
+              "A goal in three matches",
+              "Three saves by a goalkeeper"
+            ],
+            "correct": 0,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "How long is an Olympic-size swimming pool?",
+            "options": [
+              "25 metres",
+              "40 metres",
+              "50 metres",
+              "100 metres"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "picture",
+            "genre": "Logos",
+            "text": "Which app uses this logo?",
+            "options": [
+              "Spotify",
+              "Netflix",
+              "YouTube",
+              "Discord"
+            ],
+            "correct": 0,
+            "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg",
+            "answerType": "multiple",
+            "points": 1
+          },
+          {
+            "type": "image",
+            "genre": "Logos",
+            "text": "Which logo belongs to a sportswear company?",
+            "options": [],
+            "correct": 2,
+            "images": [
+              "https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg",
+              "https://upload.wikimedia.org/wikipedia/commons/2/24/LEGO_logo.svg",
+              "https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg",
+              "https://upload.wikimedia.org/wikipedia/commons/a/a0/Firefox_logo%2C_2019.svg"
+            ],
+            "points": 1
+          },
+          {
+            "type": "map",
+            "genre": "Geography",
+            "text": "Find Portugal on the map.",
+            "options": [],
+            "correct": 0,
+            "country": "620",
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Geography",
+            "text": "What is the name of the line that divides Earth into northern and southern halves?",
+            "options": [
+              "The Prime Meridian",
+              "The Equator",
+              "The Tropic of Cancer",
+              "The Arctic Circle"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Science",
+            "text": "What is the chemical symbol for gold?",
+            "options": [
+              "Ag",
+              "Au",
+              "Go",
+              "Gd"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Science",
+            "text": "Which gas do plants release during photosynthesis?",
+            "options": [
+              "Carbon dioxide",
+              "Nitrogen",
+              "Oxygen",
+              "Helium"
+            ],
+            "correct": 2,
+            "points": 1
+          }
+        ]
+      },
+      "createdAt": "2026-12-22T11:26:20.154274Z",
+      "addedAt": "2026-12-22T11:26:20.154274Z"
+    }
+  ],
+  "activeId": "532011e0-bb32-4f2f-9394-65f76dd21074"
+}

@@ -1,10 +1,11 @@
 import type {Deck} from './quiz';
 import familyChallenge from '../family-challenge.json';
+import quizThree from '../quiz-three.json';
 export type SavedQuiz={id:string;deck:Deck;createdAt?:string;addedAt:string};
 export type QuizLibrary={version:1;quizzes:SavedQuiz[];activeId:string};
 export const LIBRARY_KEY='quiz-library-v1';
-const starterQuiz=familyChallenge.quizzes[0] as SavedQuiz;
-const includeStarter=(quizzes:SavedQuiz[])=>quizzes.some(q=>q.id===starterQuiz.id)?quizzes:[...quizzes,starterQuiz];
+const starterQuizzes:SavedQuiz[]=[familyChallenge.quizzes[0],quizThree.quizzes[0]] as SavedQuiz[];
+const includeStarter=(quizzes:SavedQuiz[])=>starterQuizzes.reduce((current,starter)=>current.some(q=>q.id===starter.id)?current:[...current,starter],quizzes);
 function isDraft(d:any):d is Deck{return !!d&&typeof d.title==='string'&&Array.isArray(d.questions)&&d.questions.every((q:any)=>q&&typeof q.text==='string'&&typeof q.genre==='string'&&Array.isArray(q.options));}
 const validDate=(value:unknown):value is string=>typeof value==='string'&&!Number.isNaN(Date.parse(value));
 export function readQuizLibrary(saved:string|null,legacy:string|null,fallback:Deck):QuizLibrary{
