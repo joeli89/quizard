@@ -11,5 +11,7 @@ export function useQuizLibrary(initial:Deck){
  function setDeck(update:SetStateAction<Deck>){setLibrary(current=>{const q=current.quizzes.find(q=>q.id===current.activeId)!;return updateQuiz(current,q.id,typeof update==='function'?update(q.deck):update)})}
  function selectQuiz(id:string){setLibrary(current=>({...current,activeId:id}))}
  function createQuiz(){const id=crypto.randomUUID();const deck:Deck={title:'Untitled quiz',seconds:30,questions:[{type:'multiple',genre:'General knowledge',text:'',options:['','','',''],correct:0,points:1}]};setLibrary(current=>({...current,activeId:id,quizzes:[...current.quizzes,{id,deck}]}));}
- return {quizzes:library.quizzes,deck:active.deck,setDeck,selectQuiz,createQuiz,ready,canEdit:loaded,saveError};
+ function exportLibrary(){return JSON.stringify(library,null,2)}
+ function importLibrary(raw:string){const incoming=readQuizLibrary(raw,null,initial);setLibrary(current=>({...incoming,quizzes:[...current.quizzes.filter(q=>!incoming.quizzes.some(v=>v.id===q.id)),...incoming.quizzes]}));}
+ return {quizzes:library.quizzes,deck:active.deck,setDeck,selectQuiz,createQuiz,exportLibrary,importLibrary,ready,canEdit:loaded,saveError};
 }
