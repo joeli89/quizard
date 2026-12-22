@@ -1,12 +1,15 @@
 import type {Deck} from './quiz';
+import familyChallenge from '../family-challenge.json';
 export type SavedQuiz={id:string;deck:Deck;createdAt?:string;addedAt:string};
 export type QuizLibrary={version:1;quizzes:SavedQuiz[];activeId:string};
 export const LIBRARY_KEY='quiz-library-v1';
+const starterQuiz=familyChallenge.quizzes[0] as SavedQuiz;
+const includeStarter=(quizzes:SavedQuiz[])=>quizzes.some(q=>q.id===starterQuiz.id)?quizzes:[...quizzes,starterQuiz];
 function isDraft(d:any):d is Deck{return !!d&&typeof d.title==='string'&&Array.isArray(d.questions)&&d.questions.every((q:any)=>q&&typeof q.text==='string'&&typeof q.genre==='string'&&Array.isArray(q.options));}
 const validDate=(value:unknown):value is string=>typeof value==='string'&&!Number.isNaN(Date.parse(value));
 export function readQuizLibrary(saved:string|null,legacy:string|null,fallback:Deck):QuizLibrary{
- if(saved){const parsed=JSON.parse(saved);if(parsed.version!==1||!Array.isArray(parsed.quizzes)||!parsed.quizzes.length||parsed.quizzes.some((q:any)=>typeof q.id!=='string'||!isDraft(q.deck))||new Set(parsed.quizzes.map((q:SavedQuiz)=>q.id)).size!==parsed.quizzes.length)throw Error('Your saved quiz library could not be read. It has not been overwritten.');const addedAt=new Date().toISOString();const quizzes:SavedQuiz[]=parsed.quizzes.map((q:any)=>({id:q.id,deck:q.deck,...(validDate(q.createdAt)?{createdAt:q.createdAt}:{}),addedAt:validDate(q.addedAt)?q.addedAt:validDate(q.createdAt)?q.createdAt:addedAt}));return {version:1,quizzes,activeId:quizzes.some(q=>q.id===parsed.activeId)?parsed.activeId:quizzes[0].id};}
+ if(saved){const parsed=JSON.parse(saved);if(parsed.version!==1||!Array.isArray(parsed.quizzes)||!parsed.quizzes.length||parsed.quizzes.some((q:any)=>typeof q.id!=='string'||!isDraft(q.deck))||new Set(parsed.quizzes.map((q:SavedQuiz)=>q.id)).size!==parsed.quizzes.length)throw Error('Your saved quiz library could not be read. It has not been overwritten.');const addedAt=new Date().toISOString();const quizzes:SavedQuiz[]=includeStarter(parsed.quizzes.map((q:any)=>({id:q.id,deck:q.deck,...(validDate(q.createdAt)?{createdAt:q.createdAt}:{}),addedAt:validDate(q.addedAt)?q.addedAt:validDate(q.createdAt)?q.createdAt:addedAt})));return {version:1,quizzes,activeId:quizzes.some(q=>q.id===parsed.activeId)?parsed.activeId:quizzes[0].id};}
  const deck=legacy?JSON.parse(legacy):structuredClone(fallback);if(!isDraft(deck))throw Error('Your saved quiz could not be read. It has not been overwritten.');
- return {version:1,quizzes:[{id:'original',deck,addedAt:new Date().toISOString()}],activeId:'original'};
+ return {version:1,quizzes:includeStarter([{id:'original',deck,addedAt:new Date().toISOString()}]),activeId:'original'};
 }
 export function updateQuiz(library:QuizLibrary,id:string,deck:Deck):QuizLibrary{return {...library,quizzes:library.quizzes.map(q=>q.id===id?{...q,deck}:q)};}
