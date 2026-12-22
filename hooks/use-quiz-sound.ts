@@ -3,6 +3,7 @@ import {useCallback,useEffect,useRef,useState} from 'react';
 import {nextCue,type Cue,type CueState} from '../lib/quiz-cues';
 const tunes:Record<Cue,Array<[number,number,number]>>={
  join:[[660,0,.12],[880,.1,.17]],
+ round:[[392,0,.24],[523.25,.14,.28],[659.25,.28,.36]],
  question:[[392,0,.13],[523.25,.1,.2]],
  saved:[[660,0,.1],[784,.07,.16]],
  review:[[392,0,.28],[523.25,.08,.3],[659.25,.16,.35]],

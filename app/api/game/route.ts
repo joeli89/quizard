@@ -70,16 +70,26 @@ export async function POST(request:Request){
   if(b.phase!==r.phase||b.idx!==r.idx)return json({error:'The quiz has moved on. Please try again.'},409);
   let {phase,idx,deadline}=r;
   if(b.action==='back'){
-   if(phase==='question'&&idx>0)idx--;
+   if(phase==='question'){
+    if(idx===0||r.deck.questions[idx].genre!==r.deck.questions[idx-1].genre)phase='round';
+    else idx--;
+   }
+   else if(phase==='round'&&idx>0){phase='question';idx--;}
    else if(phase==='review'){phase='question';idx=r.deck.questions.length-1;}
    else if(phase==='reveal'&&idx>0)idx--;
    else if(phase==='finished'){phase='reveal';idx=r.deck.questions.length-1;}
    else return json({error:'You are at the first slide.'},409);
   }else if(b.action==='advance'){
-   if(phase==='lobby'||phase==='round'){
+   if(phase==='lobby'){
     if(!(await blobStore.list({prefix:playerPrefix(code)})).blobs.length)return json({error:'Wait for a team to join.'},409);
-    phase='question';deadline=0;
-   }else if(phase==='question'){if(idx+1<r.deck.questions.length)idx++;else{phase='review';idx=0;}}
+    phase='round';deadline=0;
+   }else if(phase==='round')phase='question';
+   else if(phase==='question'){
+    if(idx+1<r.deck.questions.length){
+     if(r.deck.questions[idx].genre!==r.deck.questions[idx+1].genre)phase='round';
+     idx++;
+    }else{phase='review';idx=0;}
+   }
    else if(phase==='review'){phase='reveal';idx=0;}
    else if(phase==='reveal'){if(idx+1<r.deck.questions.length)idx++;else phase='finished';}
    else if(phase==='leaderboard')phase='review';
