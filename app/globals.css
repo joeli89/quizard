@@ -42,3 +42,17 @@ header>.header-right{margin-left:auto}
 @media(max-width:600px){.player-view .question-slide:has(.map-answer){padding-top:20px}.player-view .question-slide:has(.map-answer) h1{margin-bottom:20px}}
 .question-progress{position:fixed;left:0;right:0;bottom:0;height:6px;background:#303030;z-index:6;pointer-events:none}.question-progress>span{display:block;height:100%;background:#fff}
 .quiz-genres{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.quiz-genres span{color:#aaa;border:1px solid #383838;border-radius:100px;padding:5px 9px;font-size:12px;line-height:1.2}.question-genre{color:#888;font-size:13px;letter-spacing:1px;text-align:right;text-transform:uppercase}.editor-question-group{display:grid}.editor-question-group>button{width:100%}.editor-genre-heading{color:#8d8d8d;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;padding:15px 10px 5px;overflow-wrap:anywhere}.editor-question-group:first-child .editor-genre-heading{padding-top:0}@media(max-width:600px){.question-genre{font-size:11px;letter-spacing:.7px;max-width:45%}}
+
+/* Consistent presentation frame: navigation above, content centered, controls below. */
+.host-view.playing header{position:sticky;top:0;z-index:8;background:#000}
+.host-view .question-slide,
+.host-view .question-slide:has(.map-wrap),
+.host-view .question-slide:has(.host-image-answer){min-height:calc(100dvh - 98px);padding:0 0 120px}
+.host-view .question-slide .question-meta{flex:none}
+.host-view .question-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;text-align:center}
+.host-view .question-content h1{margin:24px auto 40px}
+.host-view .question-content .answer-progress{width:min(850px,100%);text-align:left}
+.host-view .question-content>.map-wrap{width:min(850px,100%);margin-inline:auto}
+.host-view .question-content .host-image-answer{margin-inline:auto}
+.host-view .question-slide .question-bottom{position:fixed;left:0;right:0;bottom:6px;z-index:7;min-height:86px;margin:0;padding:14px max(5%,24px) max(20px,env(safe-area-inset-bottom));background:#000;justify-content:flex-end}
+@media(max-width:600px){.host-view .question-slide .question-bottom{padding-inline:24px}.host-view .question-content h1{margin:20px auto 30px}}
