@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "quizzes": [
+    {
+      "id": "c874b80b-6658-4220-aa52-7dc69fb71f9a",
+      "deck": {
+        "title": "Quiz 5",
+        "seconds": 45,
+        "questions": [
+          {
+            "type": "single",
+            "genre": "Maths & puzzles",
+            "text": "Four notebooks cost £6. At the same price, how much would ten cost?",
+            "options": [],
+            "correct": 0,
+            "acceptedAnswers": [
+              "15",
+              "£15",
+              "15 pounds"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Maths & puzzles",
+            "text": "What is three fifths of 45?",
+            "options": [
+              "18",
+              "24",
+              "27",
+              "30"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Maths & puzzles",
+            "text": "What comes next: 4, 9, 19, 39, ...?",
+            "options": [
+              "59",
+              "69",
+              "78",
+              "79"
+            ],
+            "correct": 3,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "In American football, how many points is a touchdown worth before the extra kick?",
+            "options": [
+              "3",
+              "5",
+              "6",
+              "7"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "In golf, what is a birdie?",
+            "options": [
+              "One stroke under par",
+              "One stroke over par",
+              "A hole in one",
+              "Two strokes under par"
+            ],
+            "correct": 0,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "Which sport uses a pommel horse?",
+            "options": [
+              "Diving",
+              "Gymnastics",
+              "Equestrian",
+              "Cycling"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Science & nature",
+            "text": "Which gas makes up most of Earth’s atmosphere?",
+            "options": [
+              "Oxygen",
+              "Carbon dioxide",
+              "Nitrogen",
+              "Hydrogen"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Science & nature",
+            "text": "Where in your body are the tiny hammer, anvil and stirrup bones?",
+            "options": [
+              "Hand",
+              "Foot",
+              "Ear",
+              "Spine"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Science & nature",
+            "text": "What is the change from caterpillar to butterfly called?",
+            "options": [
+              "Condensation",
+              "Metamorphosis",
+              "Pollination",
+              "Hibernation"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "History",
+            "text": "Which civilisation built Machu Picchu?",
+            "options": [
+              "Aztec",
+              "Roman",
+              "Inca",
+              "Viking"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "History",
+            "text": "What was the name of the ship Charles Darwin sailed on?",
+            "options": [
+              "HMS Victory",
+              "HMS Beagle",
+              "HMS Endeavour",
+              "HMS Discovery"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "map",
+            "genre": "Geography",
+            "text": "Find Chile on the map.",
+            "options": [],
+            "correct": 0,
+            "country": "152",
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Geography",
+            "text": "Which is the largest hot desert on Earth?",
+            "options": [
+              "Gobi",
+              "Sahara",
+              "Atacama",
+              "Kalahari"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "picture",
+            "genre": "Logos",
+            "text": "In which country did the company behind this logo begin?",
+            "options": [
+              "Sweden",
+              "Denmark",
+              "Germany",
+              "Netherlands"
+            ],
+            "correct": 1,
+            "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/LEGO_logo.svg",
+            "answerType": "multiple",
+            "points": 1
+          }
+        ]
+      },
+      "createdAt": "2026-12-22T12:47:17.980734Z",
+      "addedAt": "2026-12-22T12:47:17.980734Z"
+    }
+  ],
+  "activeId": "c874b80b-6658-4220-aa52-7dc69fb71f9a"
+}
