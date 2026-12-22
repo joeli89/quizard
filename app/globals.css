@@ -31,3 +31,4 @@ header>.header-right{margin-left:auto}
 
 .quiz-card-actions{align-items:center;gap:24px}.quiz-edit-link{background:transparent;border:0;color:#999;font-size:14px;font-weight:400;padding:12px 4px;min-height:44px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}.quiz-edit-link:hover{color:#fff;text-decoration-color:currentColor}.quiz-card-actions>.quiz-edit-link{flex:0 0 auto}@media(max-width:600px){.quiz-card-actions{gap:24px}.quiz-card-actions>.primary{flex:0 0 auto;min-width:140px;margin-left:auto}}
 .library-transfer{display:flex;gap:18px;margin-top:8px}.library-transfer .quiz-edit-link{padding-left:0;padding-right:0}
+.quiz-card h2{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:16px;row-gap:3px}.quiz-date{color:#858585;font-size:14px;font-weight:400;white-space:nowrap}
