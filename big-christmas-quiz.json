@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "quizzes": [
+    {
+      "id": "cccf4460-b50d-4d12-bc76-9675ba7b2b5e",
+      "deck": {
+        "title": "The Big Christmas Quiz",
+        "seconds": 30,
+        "questions": [
+          {
+            "type": "multiple",
+            "genre": "General Knowledge",
+            "text": "What do the letters QR stand for in “QR code”?",
+            "options": [
+              "Quick Read",
+              "Quick Response",
+              "Quality Recognition",
+              "Query Reference"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "General Knowledge",
+            "text": "How many red face cards are in a standard deck of playing cards?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "6",
+              "six"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "General Knowledge",
+            "text": "What is the world’s largest island?",
+            "options": [
+              "Borneo",
+              "Greenland",
+              "Madagascar",
+              "New Guinea"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "General Knowledge",
+            "text": "Which bird can fly backwards?",
+            "options": [
+              "Kingfisher",
+              "Hummingbird",
+              "Swift",
+              "Swallow"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "General Knowledge",
+            "text": "Which letter appears in none of the 50 US state names?",
+            "options": [
+              "J",
+              "Q",
+              "X",
+              "Z"
+            ],
+            "correct": 1,
+            "points": 1
+          }
+        ]
+      },
+      "createdAt": "2026-12-23T18:57:19.137340Z",
+      "addedAt": "2026-12-23T18:57:19.137340Z",
+      "templateQuestionCount": 5
+    }
+  ],
+  "activeId": "cccf4460-b50d-4d12-bc76-9675ba7b2b5e"
+}
