@@ -26,6 +26,7 @@ function makeSlides(questions:Question[]):Slide[]{
 function answerLabel(q:Question):string{
  const type=q.type??'multiple';
  if(type==='closest')return q.correctNumber===undefined?'Answer not set':`${q.correctNumber.toLocaleString('en-GB')}${q.unit?` ${q.unit}`:''}`;
+ if(type==='twoAnswers')return `${q.acceptedAnswers?.find(Boolean)||'Person 1'} + ${q.acceptedAnswers2?.find(Boolean)||'Person 2'}`;
  if(type==='single'||type==='picture'&&q.answerType==='single')return q.acceptedAnswers?.find(Boolean)||'Answer not set';
  if(type==='map')return q.country?countryName(q.country):'Answer not set';
  if(type==='image')return `Image ${'ABCD'[q.correct]||'?'}`;
@@ -67,7 +68,7 @@ export default function PreviewPage(){
     {reveal&&mode==='screen'&&question.type==='image'&&question.images?.[question.correct]&&<img className="host-image-answer" src={question.images[question.correct]} alt={answerLabel(question)} referrerPolicy="no-referrer"/>}
     {reveal&&mode==='screen'&&question.type==='map'&&question.country&&<CountryMap selected={question.country} correct={question.country} disabled/>}
     {question.imageUrl&&<QuestionImage key={question.imageUrl} src={question.imageUrl}/>}
-    {mode==='phone'&&phoneQuestion&&(question.type==='image'&&!question.images?.every(Boolean)?<div className="answer-grid image-grid">{Array.from({length:4},(_,i)=><div className="answer" key={i}><b>{'ABCD'[i]}</b><div className="image-placeholder">Image {'ABCD'[i]}</div></div>)}</div>:<QuestionAnswer key={`${slide.kind}-${index}`} question={{...phoneQuestion,answerLabel:answerLabel(question),options:question.options?.map((option,i)=>option||`Option ${'ABCD'[i]}`)}} own={answers[index]||null} reveal={reveal} busy={false} onAnswer={async answer=>{setAnswers(current=>({...current,[index]:{choice:answer.choice??-1,response:answer.answer??null}}))}}/>)}
+    {mode==='phone'&&phoneQuestion&&(question.type==='image'&&!question.images?.every(Boolean)?<div className="answer-grid image-grid">{Array.from({length:4},(_,i)=><div className="answer" key={i}><b>{'ABCD'[i]}</b><div className="image-placeholder">Image {'ABCD'[i]}</div></div>)}</div>:<QuestionAnswer key={`${slide.kind}-${index}`} question={{...phoneQuestion,answerLabel:answerLabel(question),options:question.options?.map((option,i)=>option||`Option ${'ABCD'[i]}`)}} own={answers[index]||null} reveal={reveal} busy={false} onAnswer={async answer=>{setAnswers(current=>({...current,[index]:{choice:answer.choice??-1,response:answer.answers?JSON.stringify(answer.answers):answer.answer??null}}))}}/>)}
    </section>}
   </main>
   <footer className="preview-bottom"><span>{position+1} / {slides.length}</span><div><button className="secondary" type="button" disabled={position===0} onClick={()=>setPosition(value=>value-1)}>Back</button><button className="primary" type="button" onClick={()=>setPosition(value=>value+1<slides.length?value+1:0)}>{position+1===slides.length?'Start over':slide.kind==='intro'?'Start preview':slide.kind==='round'?'Start round':slide.kind==='review'?'Review answers':'Next'}</button></div><div className="preview-progress" role="progressbar" aria-label="Preview progress" aria-valuemin={0} aria-valuemax={slides.length} aria-valuenow={position+1}><span style={{width:`${(position+1)/slides.length*100}%`}}/></div></footer>

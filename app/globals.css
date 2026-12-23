@@ -151,3 +151,7 @@ header>.header-right{margin-left:auto}
 .genre-reorder-actions{display:flex;align-items:center;flex:none;letter-spacing:normal}
 .editor nav .genre-reorder-actions button{min-width:28px;padding:5px 3px;color:#aaa;display:grid;place-items:center}
 .editor nav .genre-reorder-actions button:disabled{opacity:.25}
+.two-answer-editor{display:grid;gap:16px;margin-bottom:20px}
+.two-answer-fields form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two-answer-fields form button{grid-column:1/-1;justify-self:start}
+@media(max-width:600px){.two-answer-fields form{grid-template-columns:1fr}.two-answer-fields form button{width:100%}}

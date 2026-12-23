@@ -66,7 +66,7 @@ export async function POST(request:Request){
    if(b.idx!==r.idx||r.phase!=='question')return json({error:'That question has closed.'},409);
    const token=String(b.token||'');if(!await blobStore.get(playerPrefix(code)+token,{type:'json'}))return json({error:'Join the game first.'},403);
    const evaluated=evaluateAnswer(r.deck.questions[r.idx],b);if(!evaluated)return json({error:'Choose or enter a valid answer.'},400);
-   const points=r.deck.questions[r.idx].type==='closest'?0:evaluated.correct?r.deck.questions[r.idx].points??1:0;
+   const points=r.deck.questions[r.idx].type==='closest'?0:r.deck.questions[r.idx].type==='twoAnswers'?evaluated.correctCount??0:evaluated.correct?r.deck.questions[r.idx].points??1:0;
    const key=answerPrefix(code)+`${r.idx}/${token}`;
    await blobStore.setJSON(key,{player:token,idx:r.idx,choice:evaluated.choice,response:evaluated.response,points} satisfies Answer);
    return json({ok:true});
