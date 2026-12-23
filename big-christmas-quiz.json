@@ -134,7 +134,7 @@
           {
             "type": "map",
             "genre": "Geography",
-            "text": "Find Finland on the map.",
+            "text": "Find the country known for saunas, Moomins and thousands of lakes.",
             "options": [],
             "correct": 0,
             "country": "246",
@@ -144,7 +144,8 @@
       },
       "createdAt": "2026-12-23T18:57:19.137340Z",
       "addedAt": "2026-12-23T18:57:19.137340Z",
-      "templateQuestionCount": 10
+      "templateQuestionCount": 10,
+      "templateRevision": 2
     }
   ],
   "activeId": "cccf4460-b50d-4d12-bc76-9675ba7b2b5e"
