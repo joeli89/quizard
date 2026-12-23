@@ -28,13 +28,13 @@ function shape(kind, cx, cy) {
   return `<rect x="${cx - 49}" y="${cy - 49}" width="98" height="98" rx="7" fill="none" stroke="${palette.ink}" stroke-width="7"/>`;
 }
 function dots(count, cx, cy) {
-  const positions = count === 1 ? [0] : count === 2 ? [-19, 19] : [-30, 0, 30];
-  return positions.map(offset => `<circle cx="${cx + offset}" cy="${cy + 10}" r="9" fill="${palette.accent}"/>`).join('');
+  const positions = count === 1 ? [0] : count === 2 ? [-16, 16] : [-23, 0, 23];
+  return positions.map(offset => `<circle cx="${cx + offset}" cy="${cy + 10}" r="7" fill="${palette.accent}"/>`).join('');
 }
-function matrixTile(x, y, kind, count, optionLabel) {
+function matrixTile(x, y, kind, count) {
   const centreX = x + 75;
   const centreY = y + 75;
-  return card(x, y, 150, 150) + (optionLabel ? label(x + 15, y + 42, optionLabel) : '') + shape(kind, centreX, centreY) + dots(count, centreX, centreY);
+  return card(x, y, 150, 150) + shape(kind, centreX, centreY) + dots(count, centreX, centreY);
 }
 const matrixXs = [150, 375, 600];
 const matrixYs = [30, 220, 410];
@@ -50,12 +50,12 @@ for (let row = 0; row < 3; row++) {
 }
 matrix += [
   ['square', 2], ['triangle', 3], ['square', 3], ['circle', 3],
-].map(([kind, count], index) => matrixTile(27 + index * 222, 650, kind, count, 'ABCD'[index])).join('');
+].map(([kind, count], index) => label(42 + index * 222, 630, 'ABCD'[index]) + matrixTile(27 + index * 222, 650, kind, count)).join('');
 await writeFile(new URL('matrix.svg', output), wrap(900, 830, matrix));
 
 const glyph = '<path d="M-55 -75 H55 V-45 H-25 V-10 H25 V20 H-25 V75 H-55 Z"/>';
 const glyphAt = (cx, cy, transform, colour) => `<g transform="translate(${cx} ${cy}) ${transform}" fill="${colour}">${glyph}</g>`;
 let mirror = card(390, 45, 220, 240) + glyphAt(500, 165, '', palette.accent);
 const mirrorTransforms = ['rotate(90)', 'rotate(180)', 'rotate(90) scale(-1 1)', 'rotate(270)'];
-mirror += [50, 285, 520, 755].map((x, index) => card(x, 385, 195, 230) + label(x + 20, 437, 'ABCD'[index]) + glyphAt(x + 98, 500, mirrorTransforms[index], palette.ink)).join('');
+mirror += [50, 285, 520, 755].map((x, index) => label(x + 15, 360, 'ABCD'[index]) + card(x, 385, 195, 230) + glyphAt(x + 98, 500, mirrorTransforms[index], palette.ink)).join('');
 await writeFile(new URL('mirror.svg', output), wrap(1000, 680, mirror));
