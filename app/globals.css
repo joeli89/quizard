@@ -141,3 +141,13 @@ header>.header-right{margin-left:auto}
 .editor nav .question-reorder-actions button:disabled{opacity:.25}
 .autosave-status{display:inline-flex;align-items:center;gap:7px}.autosave-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#888}.autosave-status.saved::before{background:#9cc18a}.autosave-status.error::before{background:#d99a8a}
 @media(max-width:600px){.editor nav{max-height:min(30dvh,260px)}}
+.editor-genre-group{border-radius:4px}
+.editor-genre-group.dragging{opacity:.5}
+.editor-genre-group.drag-over{outline:1px dashed #aaa;outline-offset:-1px;background:#202020}
+.editor .editor-genre-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:12px 4px 4px 10px}
+.editor-genre-drag{display:flex;align-items:center;gap:7px;min-width:0;cursor:grab;overflow-wrap:anywhere}
+.editor-genre-drag:active{cursor:grabbing}
+.editor-genre-drag svg{flex:none;color:#777}
+.genre-reorder-actions{display:flex;align-items:center;flex:none;letter-spacing:normal}
+.editor nav .genre-reorder-actions button{min-width:28px;padding:5px 3px;color:#aaa;display:grid;place-items:center}
+.editor nav .genre-reorder-actions button:disabled{opacity:.25}
