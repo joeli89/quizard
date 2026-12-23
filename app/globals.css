@@ -30,7 +30,6 @@ header>.header-right{margin-left:auto}
 .password-dialog{width:min(420px,100%);padding:28px;background:#111;border:1px solid #444;border-radius:10px}.password-dialog p{font-size:15px;margin:12px 0 24px}.password-dialog form{display:flex;flex-direction:column;gap:20px}.password-dialog label{display:flex;flex-direction:column;gap:10px;font-size:14px}.password-dialog input{width:100%;background:#191919;border:1px solid #555;border-radius:4px;color:#fff;padding:13px;font-size:18px}.password-dialog .field-error{margin:0}.password-dialog h2{font-size:25px}
 
 .quiz-card-actions{align-items:center;gap:24px}.quiz-edit-link{background:transparent;border:0;color:#999;font-size:14px;font-weight:400;padding:12px 4px;min-height:44px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}.quiz-edit-link:hover{color:#fff;text-decoration-color:currentColor}.quiz-card-actions>.quiz-edit-link{flex:0 0 auto}@media(max-width:600px){.quiz-card-actions{gap:24px}.quiz-card-actions>.primary{flex:0 0 auto;min-width:140px;margin-left:auto}}
-.library-transfer{display:flex;gap:18px;margin-top:8px}.library-transfer .quiz-edit-link{padding-left:0;padding-right:0}
 .quiz-card h2{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:16px;row-gap:3px}.quiz-date{color:#858585;font-size:14px;font-weight:400;white-space:nowrap}
 .round-slide>.eyebrow{color:#777;margin-bottom:28px}.round-slide h1{max-width:100%;overflow-wrap:anywhere}
 .light-slide .secondary{color:#000;border-color:#aaa}.light-slide .secondary:hover{border-color:#444;background:#f3f3f3}
