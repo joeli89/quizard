@@ -3,6 +3,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {CountryMap} from '../../components/country-map';
 import {QuestionAnswer} from '../../components/question-answer';
 import {QuestionImage} from '../../components/question-image';
+import {SiteBrand} from '../../components/site-brand';
 import {LIBRARY_KEY,type QuizLibrary} from '../../lib/quiz-library';
 import {countryName,publicQuestion,type Deck,type Question} from '../../lib/quiz';
 
@@ -53,7 +54,7 @@ export default function PreviewPage(){
  if(issue)return <main className="preview-message"><h1>Preview unavailable.</h1><p>{issue}</p><a className="secondary" href="/">Back to quizzes</a></main>;
  if(!deck)return <main className="preview-message"><p>Opening preview…</p></main>;
  return <div className={`preview-page ${slide.kind==='round'?'is-round':''}`}>
-  <header className="preview-top"><span className="eyebrow">Preview</span><div className="preview-top-actions"><div className="preview-mode" role="group" aria-label="Preview view"><button type="button" aria-pressed={mode==='screen'} onClick={()=>setMode('screen')}>Host screen</button><button type="button" aria-pressed={mode==='phone'} onClick={()=>setMode('phone')}>Player phone</button></div><a href="/">Back to quizzes</a></div></header>
+  <header className="preview-top"><div className="preview-brand"><SiteBrand/><span className="eyebrow">Preview</span></div><div className="preview-top-actions"><div className="preview-mode" role="group" aria-label="Preview view"><button type="button" aria-pressed={mode==='screen'} onClick={()=>setMode('screen')}>Host screen</button><button type="button" aria-pressed={mode==='phone'} onClick={()=>setMode('phone')}>Player phone</button></div><a href="/">Back to quizzes</a></div></header>
   <main className={`preview-stage ${mode==='phone'?'phone-mode':''}`}>
    {slide.kind==='intro'&&<div className="preview-title"><span className="eyebrow">Quiz preview</span><h1>{deck.title||'Untitled quiz'}</h1><p>{deck.questions.length} {deck.questions.length===1?'question':'questions'}</p></div>}
    {slide.kind==='round'&&question&&<div className="preview-title"><span className="eyebrow">Round {slide.round}</span><h1>{question.genre||'New round'}</h1>{mode==='phone'&&<p>Next question coming up.</p>}</div>}
