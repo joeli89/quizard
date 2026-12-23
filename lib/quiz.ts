@@ -16,6 +16,7 @@ export function validateDeck(d:any):string|null{
  if(!q||typeof q.text!=='string'||!q.text.trim()||q.text.length>500||typeof q.genre!=='string'||!q.genre.trim())return prefix+'add a question and round name.';
  if(q.type!=='closest'&&q.points!==undefined&&(!Number.isInteger(q.points)||q.points<1||q.points>100))return prefix+'points must be a whole number between 1 and 100.';
  const type=q.type??'multiple';if(!['multiple','single','image','map','picture','closest'].includes(type))return prefix+'choose a supported question type.';
+ if(q.imageUrl!==undefined&&q.imageUrl!==''&&!validImageUrl(q.imageUrl))return prefix+'enter a valid image URL or remove the image.';
  if(type==='closest'&&(!Number.isFinite(q.correctNumber)||Math.abs(q.correctNumber)>1e12||(q.unit!==undefined&&(typeof q.unit!=='string'||q.unit.length>30))))return prefix+'enter a valid target number and optional unit.';
  if(type==='picture'&&(!validImageUrl(q.imageUrl)||!['multiple','single'].includes(q.answerType)))return prefix+'add an image and choose an answer format.';
  const answerType=type==='picture'?q.answerType:type;
@@ -48,7 +49,7 @@ export function evaluateAnswer(q:Question,b:any):{choice:number,response:string|
 export function publicQuestion(q:Question,reveal:boolean){
  const type=q.type??'multiple';
  const answerType=type==='picture'?q.answerType:type;
- return {type,genre:q.genre,text:q.text,points:q.points??1,...(type==='picture'?{imageUrl:q.imageUrl,answerType:q.answerType}:{}),...(type==='closest'?{unit:q.unit??''}:{}),
+ return {type,genre:q.genre,text:q.text,points:q.points??1,...(q.imageUrl?{imageUrl:q.imageUrl}:{}),...(type==='picture'?{answerType:q.answerType}:{}),...(type==='closest'?{unit:q.unit??''}:{}),
  ...(answerType==='multiple'?{options:q.options}:{}),...(type==='image'?{images:q.images}:{}),
  ...(reveal?{correct:q.correct,answerLabel:type==='closest'?`${q.correctNumber?.toLocaleString('en-GB')}${q.unit?' '+q.unit:''}`:answerType==='single'?q.acceptedAnswers?.[0]:type==='map'?countryName(q.country||''):type==='image'?`Image ${'ABCD'[q.correct]}`:q.options[q.correct],...(type==='map'?{country:q.country}:{})}:{} )};
 }
