@@ -12,5 +12,5 @@ export function useQuizLibrary(initial:Deck){
  function selectQuiz(id:string){setSaveStatus('saving');setLibrary(current=>({...current,activeId:id}))}
  function createQuiz(){setSaveStatus('saving');const id=crypto.randomUUID(),createdAt=new Date().toISOString();const deck:Deck={title:'Untitled quiz',seconds:30,questions:[{type:'multiple',genre:'General knowledge',text:'',options:['','','',''],correct:0,points:1}]};setLibrary(current=>({...current,activeId:id,quizzes:[...current.quizzes,{id,deck,createdAt,addedAt:createdAt}]}));}
  function saveNow(){if(!loaded)return false;try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(library));setSaveError('');setSaveStatus('saved');return true}catch{setSaveStatus('error');setSaveError('Changes could not be saved in this browser. Keep this page open and free up browser storage.');return false}}
- return {quizzes:library.quizzes,deck:active.deck,setDeck,selectQuiz,createQuiz,saveNow,saveStatus,ready,canEdit:loaded,saveError};
+ return {quizzes:library.quizzes,activeId:library.activeId,deck:active.deck,setDeck,selectQuiz,createQuiz,saveNow,saveStatus,ready,canEdit:loaded,saveError};
 }
