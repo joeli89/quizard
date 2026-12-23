@@ -80,6 +80,10 @@ header>.header-right{margin-left:auto}
 .site-brand{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;font-size:18px;font-weight:700;letter-spacing:-.5px;line-height:1;white-space:nowrap}
 .site-brand-image-wrap{display:block;position:relative;overflow:hidden;width:54px;height:54px;flex-shrink:0}
 .site-brand-image{position:absolute;top:0;left:-30px;width:170px;height:auto;max-width:none}
+.genre-field{display:grid;gap:10px;font-size:14px}
+.genre-create{display:flex;flex-wrap:wrap;gap:8px}
+.genre-create input{flex:1 1 160px;min-width:0}
+.genre-create button{background:#222;border:1px solid #555;border-radius:4px;padding:9px 12px;font-size:13px}
 .preview-brand{display:flex;align-items:center;gap:18px}
 .preview-brand>.eyebrow{font-size:11px;color:#888}
 .light-slide .site-brand-image-wrap,.is-round .site-brand-image-wrap{display:none}
