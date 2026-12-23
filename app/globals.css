@@ -56,3 +56,4 @@ header>.header-right{margin-left:auto}
 .host-view .question-content .host-image-answer{margin-inline:auto}
 .host-view .question-slide .question-bottom{position:fixed;left:0;right:0;bottom:6px;z-index:7;min-height:86px;margin:0;padding:14px max(5%,24px) max(20px,env(safe-area-inset-bottom));background:#000;justify-content:flex-end}
 @media(max-width:600px){.host-view .question-slide .question-bottom{padding-inline:24px}.host-view .question-content h1{margin:20px auto 30px}}
+.quiz-draft{display:inline-block;border:1px solid #555;border-radius:100px;padding:4px 9px;color:#aaa;font-size:11px;font-weight:400;letter-spacing:.6px;text-transform:uppercase;vertical-align:middle}
