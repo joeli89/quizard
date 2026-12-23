@@ -1,5 +1,6 @@
 import { getStore } from '@netlify/blobs';
 import { evaluateAnswer, publicQuestion, validateDeck, type Deck } from '../../../lib/quiz';
+import {closestScores} from '../../../lib/closest';
 
 export const dynamic = 'force-dynamic';
 const store = () => getStore({name:'quiz-games',consistency:'strong'});
@@ -24,14 +25,18 @@ export async function GET(request:Request){
   const [players,answers]=await Promise.all([entries<Player>(playerPrefix(code)),entries<Answer>(answerPrefix(code))]);
   const current=answers.filter(a=>a.idx===r.idx);
   const own=current.find(a=>a.player===token);
-  const scores=new Map<string,number>();if(r.phase==='finished')for(const a of answers)scores.set(a.player,(scores.get(a.player)||0)+a.points);
+  const closestByQuestion=new Map<number,Map<string,number>>();
+  r.deck.questions.forEach((q,i)=>{if(q.type==='closest'&&(r.phase==='finished'||r.phase==='reveal'&&i===r.idx))closestByQuestion.set(i,closestScores(answers.filter(a=>a.idx===i),q.correctNumber!,players.length))});
+  const answerPoints=(a:Answer)=>closestByQuestion.get(a.idx)?.get(a.player)??a.points;
+  const scores=new Map<string,number>();if(r.phase==='finished')for(const a of answers)scores.set(a.player,(scores.get(a.player)||0)+answerPoints(a));
   players.sort((a,b)=>(scores.get(b.id)||0)-(scores.get(a.id)||0)||a.name.localeCompare(b.name));
   const question=r.deck.questions[r.idx];
+  const closestResults=isHost&&r.phase==='reveal'&&question?.type==='closest'?current.map(a=>({name:players.find(p=>p.id===a.player)?.name||'Team',answer:a.response,points:answerPoints(a)})).sort((a,b)=>b.points-a.points||Math.abs(Number(a.answer)-question.correctNumber!)-Math.abs(Number(b.answer)-question.correctNumber!)):undefined;
   return json({code,phase:r.phase,idx:r.idx,deadline:r.deadline,title:r.deck.title,total:r.deck.questions.length,
    roundNumber:r.deck.questions.slice(0,r.idx+1).reduce((n,q,i,a)=>n+(i===0||q.genre!==a[i-1].genre?1:0),0),
    players:players.map((p,i)=>({id:i,name:p.name,score:scores.get(p.id)||0,me:p.id===token,...(isHost?{answered:current.some(a=>a.player===p.id)}:{})})),
-   answered:current.length,own:own?{choice:own.choice,response:own.response,...(['reveal','finished'].includes(r.phase)?{points:own.points}:{})}:null,
-   isHost,question:question?publicQuestion(question,['reveal','finished'].includes(r.phase)):null});
+   answered:current.length,own:own?{choice:own.choice,response:own.response,...(['reveal','finished'].includes(r.phase)?{points:answerPoints(own)}:{})}:null,
+   isHost,closestResults,question:question?publicQuestion(question,['reveal','finished'].includes(r.phase)):null});
  }catch(error){console.error('Game read failed',error);return json({error:'Could not load the game. Please try again.'},500)}
 }
 
@@ -61,7 +66,7 @@ export async function POST(request:Request){
    if(b.idx!==r.idx||r.phase!=='question')return json({error:'That question has closed.'},409);
    const token=String(b.token||'');if(!await blobStore.get(playerPrefix(code)+token,{type:'json'}))return json({error:'Join the game first.'},403);
    const evaluated=evaluateAnswer(r.deck.questions[r.idx],b);if(!evaluated)return json({error:'Choose or enter a valid answer.'},400);
-   const points=evaluated.correct?r.deck.questions[r.idx].points??1:0;
+   const points=r.deck.questions[r.idx].type==='closest'?0:evaluated.correct?r.deck.questions[r.idx].points??1:0;
    const key=answerPrefix(code)+`${r.idx}/${token}`;
    await blobStore.setJSON(key,{player:token,idx:r.idx,choice:evaluated.choice,response:evaluated.response,points} satisfies Answer);
    return json({ok:true});
