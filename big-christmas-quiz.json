@@ -75,12 +75,76 @@
             ],
             "correct": 1,
             "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Geography",
+            "text": "In which country would you find Machu Picchu?",
+            "options": [
+              "Bolivia",
+              "Chile",
+              "Peru",
+              "Ecuador"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Geography",
+            "text": "Which country is completely surrounded by South Africa?",
+            "options": [
+              "Botswana",
+              "Lesotho",
+              "Namibia",
+              "Eswatini"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "Geography",
+            "text": "Which city is farther north: London or New York City?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "London"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Geography",
+            "text": "What is the largest desert on Earth?",
+            "options": [
+              "Sahara",
+              "Arabian Desert",
+              "Antarctica",
+              "Gobi"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "map",
+            "genre": "Geography",
+            "text": "Find Finland on the map.",
+            "options": [],
+            "correct": 0,
+            "country": "246",
+            "points": 1
           }
         ]
       },
       "createdAt": "2026-12-23T18:57:19.137340Z",
       "addedAt": "2026-12-23T18:57:19.137340Z",
-      "templateQuestionCount": 5
+      "templateQuestionCount": 10
     }
   ],
   "activeId": "cccf4460-b50d-4d12-bc76-9675ba7b2b5e"
