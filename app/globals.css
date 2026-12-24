@@ -231,3 +231,10 @@ header>.header-right{margin-left:auto}
 .share-toast{position:fixed;top:calc(100px + env(safe-area-inset-top,0px));right:24px;z-index:30;display:flex;align-items:center;gap:10px;max-width:min(380px,calc(100vw - 32px));padding:13px 16px;border:1px solid #484848;border-radius:8px;background:#202020;color:#fff;box-shadow:0 14px 34px #0009;font-size:14px;line-height:1.4;animation:quiz-toast-in .2s ease-out both}.share-toast>span{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#91d7aa;color:#06170d;font-weight:700}@keyframes quiz-toast-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:600px){.share-toast{top:calc(95px + env(safe-area-inset-top,0px));right:16px}}@media(prefers-reduced-motion:reduce){.share-toast{animation:none}}
 .share-dialog input{font-size:14px;margin-bottom:22px}
 @media(max-width:600px){.quiz-card-actions>.quiz-share-link{flex:0 0 auto}.quiz-card-actions>.quiz-edit-link{flex:0 0 auto}}
+
+.answer-celebration{position:fixed;inset:0;z-index:18;pointer-events:none;overflow:hidden}
+.answer-success-flash{position:absolute;inset:0;background:#39b969;animation:answer-success-flash .9s ease-out both}
+@keyframes answer-success-flash{0%{opacity:0}20%{opacity:.32}55%{opacity:.2}100%{opacity:0}}
+.answer-success-confetti{z-index:1}
+.answer-success-confetti i{width:8px;height:14px;border-radius:2px;animation-duration:2.5s}
+@media(prefers-reduced-motion:reduce){.answer-celebration{display:none}}
