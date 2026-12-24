@@ -223,3 +223,11 @@ header>.header-right{margin-left:auto}
 .delete-confirm:hover{background:#b45c63;border-color:#b45c63}
 @media(max-width:600px){.quiz-card-actions{flex-wrap:wrap;gap:8px 18px}.quiz-card-actions>.quiz-delete-link{flex:0 0 auto}.quiz-card-actions>.primary{min-width:125px}}
 .two-answer-field.empty .two-answer-feedback{color:#aaa}
+
+.quiz-share-link,.quiz-back-link{display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;color:#aaa;font-size:14px;min-height:44px;padding:10px 4px}
+.quiz-share-link:hover,.quiz-back-link:hover{color:#fff}
+.quiz-share-link:disabled{opacity:.45;cursor:not-allowed}
+.quiz-back-link{margin-bottom:6px}
+.quiz-shared{margin:-16px 0 24px;color:#91d7aa;font-size:14px}
+.share-dialog input{font-size:14px;margin-bottom:22px}
+@media(max-width:600px){.quiz-card-actions>.quiz-share-link{flex:0 0 auto}.quiz-card-actions>.quiz-edit-link{flex:0 0 auto}}
