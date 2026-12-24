@@ -155,3 +155,18 @@ header>.header-right{margin-left:auto}
 .two-answer-fields form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .two-answer-fields form button{grid-column:1/-1;justify-self:start}
 @media(max-width:600px){.two-answer-fields form{grid-template-columns:1fr}.two-answer-fields form button{width:100%}}
+
+/* Keep the player controls clear of the phone chrome while scrolling. */
+.player-view.playing>header{position:sticky;top:0;z-index:12;background:#000;min-height:calc(64px + max(env(safe-area-inset-top),20px));height:auto;padding-top:max(env(safe-area-inset-top),20px)}
+.question-slide.slide-enter{animation:quiz-slide-fade .38s ease-out both}
+@keyframes quiz-slide-fade{from{opacity:0}to{opacity:1}}
+.player-view .question-slide{padding-bottom:48px}
+.player-view .question-slide .question-bottom{margin-top:24px;padding:0 0 24px;min-height:32px}
+.player-view .question-slide .answer-saved{font-size:14px;line-height:1.35;min-width:0}
+.player-view .question-slide .answer-saved:before{width:24px;height:24px;flex:0 0 24px}
+.player-view .question-progress{left:24px;right:24px;bottom:calc(max(env(safe-area-inset-bottom),0px) + 10px);height:4px;border-radius:4px;overflow:hidden;z-index:13}
+
+/* Number teams in their join order and keep the list readable as it grows. */
+.teamlist{display:flex;flex-direction:column;align-items:stretch;gap:0;list-style:none;padding:0;overflow-y:auto}
+.team{display:flex;align-items:baseline;gap:14px;width:100%;padding:12px 0;border-bottom:1px solid #262626;overflow-wrap:anywhere}
+.team>span{display:inline-block;flex:0 0 26px;color:#777;font-size:13px}
