@@ -1,5 +1,5 @@
 'use client';
-import {useState} from 'react';
+import {useRef,useState} from 'react';
 import {Check,X} from 'lucide-react';
 import {CountryMap} from './country-map';
 import type {NameResult} from '../lib/two-answer-grading';
@@ -17,10 +17,19 @@ function TwoAnswerFields({question:q,own,reveal,busy,onAnswer}:{question:any,own
 }
 export function QuestionAnswer({question:q,own,reveal,busy,onAnswer}:{question:any,own:any,reveal:boolean,busy:boolean,onAnswer:(answer:any)=>Promise<void>}){
  const [edited,setDraft]=useState<string|null>(null);const draft=edited??own?.response??'';const locked=reveal||busy;const changed=draft!==(own?.response??'');
+ const [mapSaving,setMapSaving]=useState(false);
+ const mapRequest=useRef(false);
+ const selectMapCountry=async(country:string)=>{
+  if(locked||mapRequest.current||country===own?.response)return;
+  mapRequest.current=true;
+  setMapSaving(true);
+  setDraft(country);
+  try{await onAnswer({answer:country})}finally{mapRequest.current=false;setMapSaving(false)}
+ };
  if(q.type==='twoAnswers')return <TwoAnswerFields question={q} own={own} reveal={reveal} busy={busy} onAnswer={onAnswer}/>;
  if(q.type==='closest')return <div className="single-answer closest-answer"><form onSubmit={async e=>{e.preventDefault();if(!locked&&draft.trim()&&changed)await onAnswer({answer:draft})}}><label>Your guess{q.unit?` (${q.unit})`:''}<input type="number" inputMode="decimal" step="any" autoComplete="off" value={draft} disabled={locked} onChange={e=>setDraft(e.target.value)} placeholder="Enter a number"/></label>{!reveal&&<button className="primary" disabled={busy||!draft.trim()||!changed}>{own?'Update answer':'Submit answer'}</button>}</form>{reveal&&<p className="answer-reveal">Correct answer: <strong>{q.answerLabel}</strong></p>}</div>;
  if(q.type==='single'||(q.type==='picture'&&q.answerType==='single'))return <div className="single-answer"><form onSubmit={async e=>{e.preventDefault();if(!locked&&draft.trim())await onAnswer({answer:draft})}}><label>Your answer<input autoComplete="off" maxLength={200} value={draft} disabled={locked} onChange={e=>setDraft(e.target.value)} placeholder="Type your answer"/></label>{!reveal&&<button className="primary" disabled={busy||!draft.trim()||!changed}>{own?'Update answer':'Submit answer'}</button>}</form>{reveal&&<p className="answer-reveal">Correct answer: <strong>{q.answerLabel}</strong></p>}</div>;
- if(q.type==='map')return <div className="map-answer"><CountryMap selected={draft} onSelect={setDraft} disabled={locked} correct={reveal?q.country:undefined}/>{!reveal&&<div className="map-submit"><span>{own&&changed?'Unsaved change':draft?'Country selected':'Tap a country'}</span><button className="primary" disabled={busy||!draft||!changed} onClick={()=>onAnswer({answer:draft})}>{own?'Update answer':'Submit answer'}</button></div>}{reveal&&<p className="answer-reveal">Correct answer: <strong>{q.answerLabel}</strong></p>}</div>;
+ if(q.type==='map')return <div className="map-answer"><CountryMap selected={draft} onSelect={country=>void selectMapCountry(country)} disabled={locked||mapSaving} correct={reveal?q.country:undefined}/>{!reveal&&<div className="map-submit" role="status"><span>{mapSaving?'Saving answer…':own?'Answer saved · Tap another country to change it':'Tap a country to answer'}</span></div>}{reveal&&<p className="answer-reveal">Correct answer: <strong>{q.answerLabel}</strong></p>}</div>;
  const image=q.type==='image';const options=image?q.images:q.options;
  return <div className={`answer-grid ${image?'image-grid':''}`}>{options.map((o:string,i:number)=>{
   const selected=own?.choice===i;
