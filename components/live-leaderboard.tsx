@@ -32,7 +32,7 @@ export function LiveLeaderboard({teams}:{teams:Team[]}){
  },[teams]);
 
  let rank=0;
- return <aside className="live-leaderboard" aria-label="Live leaderboard"><div className="live-leaderboard-head"><span className="eyebrow">LIVE LEADERBOARD</span><span>{teams.length} {teams.length===1?'team':'teams'}</span></div><ol>{teams.map((team,index)=>{
+ return <aside className="live-leaderboard" aria-labelledby="live-leaderboard-title"><div className="live-leaderboard-head"><div><span className="eyebrow">LIVE STANDINGS</span><h2 id="live-leaderboard-title">Leaderboard</h2></div><span>{teams.length} {teams.length===1?'team':'teams'}</span></div><ol>{teams.map((team,index)=>{
   if(index===0||team.score!==teams[index-1].score)rank=index+1;
   return <li key={team.id} ref={element=>{if(element)rows.current.set(team.id,element);else rows.current.delete(team.id)}} className={team.me?'is-me':''}><span className="live-rank">{rank}</span><span className="live-name">{team.name}{team.me&&<small>YOU</small>}</span><strong className="live-score">{team.score}<small> {team.score===1?'pt':'pts'}</small></strong></li>;
  })}</ol></aside>;

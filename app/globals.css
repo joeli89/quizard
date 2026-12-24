@@ -171,19 +171,20 @@ header>.header-right{margin-left:auto}
 .team{display:flex;align-items:baseline;gap:14px;width:100%;padding:12px 0;border-bottom:1px solid #262626;overflow-wrap:anywhere}
 .team>span{display:inline-block;flex:0 0 26px;color:#777;font-size:13px}
 
-/* Scores appear as each answer is revealed. The ranking keeps team rows mounted. */
-.player-score{display:flex;align-items:baseline;gap:14px;margin:-8px 0 28px;padding:15px 0;border-block:1px solid #333}
-.player-score>span{color:#aaa;font-size:14px}
-.player-score strong{font-size:36px;line-height:1;font-weight:600;animation:quiz-score-pop .45s cubic-bezier(.2,.8,.2,1) both}
-.player-score small{margin-left:auto;color:#bbb;font-size:14px}
+/* Keep the player's running total visible in the sticky phone header. */
+.header-score{display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.header-score>span{color:#999;font-size:12px}
+.header-score strong{font-size:22px;line-height:1;font-weight:700;animation:quiz-score-pop .45s cubic-bezier(.2,.8,.2,1) both}
+.header-score small{color:#91d7aa;font-size:12px;font-weight:600}
 @keyframes quiz-score-pop{from{transform:scale(.82);opacity:.5}to{transform:scale(1);opacity:1}}
 .player-view .revealing .question-bottom{display:none}
-.live-leaderboard{width:min(700px,100%);margin:36px auto 24px;text-align:left}
-.live-leaderboard-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;color:#888;font-size:13px}
-.live-leaderboard-head .eyebrow{font-size:12px;color:#aaa}
-.live-leaderboard ol{position:relative;list-style:none;padding:0;margin:0;max-height:38dvh;overflow-y:auto;border-top:1px solid #333}
-.live-leaderboard li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:52px;padding:10px 12px;border-bottom:1px solid #303030;background:#080808}
-.live-leaderboard li.is-me{background:#191919}
+.live-leaderboard{width:min(700px,100%);margin:48px auto 24px;padding:22px;background:#111;border:1px solid #333;border-radius:12px;text-align:left}
+.live-leaderboard-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px;color:#999;font-size:13px}
+.live-leaderboard-head .eyebrow{font-size:11px;color:#999}
+.live-leaderboard-head h2{margin-top:6px;font-size:25px;color:#fff}
+.live-leaderboard ol{position:relative;list-style:none;padding:0;margin:0;max-height:38dvh;overflow-y:auto;border-top:1px solid #383838}
+.live-leaderboard li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:56px;padding:10px 12px;border-bottom:1px solid #303030;background:transparent}
+.live-leaderboard li.is-me{background:#242424;box-shadow:inset 3px 0 #fff}
 .live-rank{color:#888;font-size:14px}
 .live-name{min-width:0;overflow-wrap:anywhere;font-size:16px}
 .live-name small{margin-left:10px;color:#aaa;font-size:10px;letter-spacing:1px}
@@ -193,8 +194,9 @@ header>.header-right{margin-left:auto}
 .host-view .revealing .question-picture img,.host-view .revealing .host-image-answer{max-height:28dvh}
 .host-view .revealing .question-content>.map-wrap{max-width:min(600px,100%)}
 .host-view .revealing .live-leaderboard ol{max-height:30dvh}
-@media(max-width:600px){.player-score{flex-wrap:wrap;gap:8px 12px}.player-score strong{font-size:30px}.player-score small{font-size:12px}.live-leaderboard{margin-top:30px}.live-leaderboard ol{max-height:300px}.live-leaderboard li{grid-template-columns:25px minmax(0,1fr) auto;gap:10px;padding-inline:8px}.live-name{font-size:14px}.live-score{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.player-score strong{animation:none}}
+@media(max-width:600px){.header-score{gap:4px}.header-score>span{font-size:11px}.header-score strong{font-size:21px}.header-score small{font-size:11px}.live-leaderboard{margin-top:40px;padding:18px 14px}.live-leaderboard-head h2{font-size:22px}.live-leaderboard ol{max-height:300px}.live-leaderboard li{grid-template-columns:25px minmax(0,1fr) auto;gap:10px;padding-inline:8px}.live-name{font-size:14px}.live-score{font-size:17px}}
+@media(max-width:400px){.player-view.playing .sound-toggle{padding:9px}.player-view.playing .sound-toggle span{display:none}}
+@media(prefers-reduced-motion:reduce){.header-score strong{animation:none}}
 
 /* Reveal both celebrity guesses separately, including accepted spellings. */
 .two-answer-field{min-width:0}
