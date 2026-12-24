@@ -195,6 +195,16 @@ header>.header-right{margin-left:auto}
 .host-view .revealing .question-picture img,.host-view .revealing .host-image-answer{max-height:28dvh}
 .host-view .revealing .question-content>.map-wrap{max-width:min(600px,100%)}
 .host-view .revealing .live-leaderboard ol{max-height:30dvh}
+/* Keep the answer central while live standings sit beside it on wide host screens. */
+.player-view .question-stage{display:contents}
+.host-view .question-stage{flex:1;display:flex;flex-direction:column;min-width:0}
+@media(min-width:1000px){
+  .host-view .question-slide.revealing{width:100%;max-width:none}
+  .host-view .revealing .question-stage.reveal-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:clamp(28px,4vw,64px);align-items:stretch}
+  .host-view .revealing .question-content{justify-content:center;padding-top:0}
+  .host-view .revealing .live-leaderboard{align-self:center;width:100%;max-height:min(68dvh,650px);margin:0;display:flex;flex-direction:column}
+  .host-view .revealing .live-leaderboard ol{min-height:0;max-height:calc(68dvh - 110px)}
+}
 @media(max-width:600px){.header-score{gap:4px}.header-score>span{font-size:11px}.header-score strong{font-size:21px}.header-score small{font-size:11px}.live-leaderboard{margin-top:40px;padding:18px 14px}.live-leaderboard-head h2{font-size:22px}.live-leaderboard ol{max-height:300px}.live-leaderboard li{grid-template-columns:25px minmax(0,1fr) auto;gap:10px;padding-inline:8px}.live-name{font-size:14px}.live-score{font-size:17px}}
 @media(max-width:400px){.player-view.playing .sound-toggle{padding:9px}.player-view.playing .sound-toggle span{display:none}}
 @media(prefers-reduced-motion:reduce){.header-score strong{animation:none}}
