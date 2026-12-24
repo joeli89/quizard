@@ -207,7 +207,6 @@ header>.header-right{margin-left:auto}
   .host-view .revealing .live-leaderboard ol{min-height:0;max-height:calc(68dvh - 110px)}
 }
 @media(max-width:600px){.header-score{gap:4px}.header-score>span{font-size:11px}.header-score strong{font-size:21px}.header-score small{font-size:11px}.live-leaderboard{margin-top:40px;padding:18px 14px}.live-leaderboard-head h2{font-size:22px}.live-leaderboard ol{max-height:300px}.live-leaderboard li{grid-template-columns:25px minmax(0,1fr) auto;gap:10px;padding-inline:8px}.live-name{font-size:14px}.live-score{font-size:17px}}
-@media(max-width:400px){.player-view.playing .sound-toggle{padding:9px}.player-view.playing .sound-toggle span{display:none}}
 @media(prefers-reduced-motion:reduce){.header-score strong{animation:none}}
 
 /* Reveal both celebrity guesses separately, including accepted spellings. */
