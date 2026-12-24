@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { evaluateAnswer, publicQuestion, validateDeck, type Deck } from '../../../lib/quiz';
 import {closestScores} from '../../../lib/closest';
 import {gradeTwoAnswers} from '../../../lib/two-answer-grading';
+import {getSharedLibrary} from '../../../lib/shared-quiz-library';
 
 export const dynamic = 'force-dynamic';
 const store = () => getStore({name:'quiz-games',consistency:'strong'});
@@ -52,7 +53,9 @@ export async function POST(request:Request){
  try{
   const b=await request.json(),blobStore=store();
   if(b.action==='create'){
-   const deck=b.deck as Deck,error=validateDeck(deck);if(error)return json({error},400);
+   const source=b.quizId?(await getSharedLibrary()).quizzes.find(quiz=>quiz.id===b.quizId)?.deck:b.deck;
+   if(!source)return json({error:'Quiz not found. Refresh the list.'},404);
+   const deck=structuredClone(source) as Deck,error=validateDeck(deck);if(error)return json({error},400);
    deck.questions=deck.questions.map(q=>({...q,type:q.type??'multiple',points:q.points??1}));
    for(let attempt=0;attempt<5;attempt++){
     const code=crypto.randomUUID().replaceAll('-','').slice(0,6).toUpperCase(),token=crypto.randomUUID();
