@@ -211,4 +211,14 @@ header>.header-right{margin-left:auto}
 .two-answer-field.correct .two-answer-feedback{color:#91d7aa}
 .two-answer-field.typo .two-answer-feedback{color:#e1c677}
 .two-answer-field.incorrect .two-answer-feedback{color:#df9698}
+
+/* Keep library management secondary to starting a quiz. */
+.quiz-delete-link{background:transparent;color:#777;font-size:14px;padding:12px 4px;min-height:44px}
+.quiz-delete-link:hover{color:#e6a0a2}
+.quiz-empty{padding:35px 0;color:#999}
+.delete-dialog p{overflow-wrap:anywhere}
+.delete-dialog-actions{display:flex;justify-content:flex-end;gap:12px}
+.delete-confirm{min-height:46px;padding:12px 20px;border:1px solid #a35258;border-radius:4px;background:#a35258;color:#fff;font-size:14px}
+.delete-confirm:hover{background:#b45c63;border-color:#b45c63}
+@media(max-width:600px){.quiz-card-actions{flex-wrap:wrap;gap:8px 18px}.quiz-card-actions>.quiz-delete-link{flex:0 0 auto}.quiz-card-actions>.primary{min-width:125px}}
 .two-answer-field.empty .two-answer-feedback{color:#aaa}

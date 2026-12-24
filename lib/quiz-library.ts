@@ -5,10 +5,11 @@ import quizFour from '../quiz-4.json';
 import quizFive from '../quiz-5.json';
 import bigChristmasQuiz from '../big-christmas-quiz.json';
 export type SavedQuiz={id:string;deck:Deck;createdAt?:string;addedAt:string;templateQuestionCount?:number;templateRevision?:number};
-export type QuizLibrary={version:1;quizzes:SavedQuiz[];activeId:string};
+export type QuizLibrary={version:1;quizzes:SavedQuiz[];activeId:string;deletedIds?:string[]};
 export const LIBRARY_KEY='quiz-library-v1';
 const starterQuizzes:SavedQuiz[]=[familyChallenge.quizzes[0],quizThree.quizzes[0],quizFour.quizzes[0],quizFive.quizzes[0],bigChristmasQuiz.quizzes[0]] as SavedQuiz[];
-const includeStarter=(quizzes:SavedQuiz[])=>starterQuizzes.reduce((current,starter)=>{
+const includeStarter=(quizzes:SavedQuiz[],deletedIds:string[]=[])=>starterQuizzes.reduce((current,starter)=>{
+ if(deletedIds.includes(starter.id))return current;
  const existing=current.find(q=>q.id===starter.id);
  if(!existing)return [...current,starter];
  const oldCount=existing.templateQuestionCount??starter.templateQuestionCount??0;
@@ -23,8 +24,13 @@ const includeStarter=(quizzes:SavedQuiz[])=>starterQuizzes.reduce((current,start
 function isDraft(d:any):d is Deck{return !!d&&typeof d.title==='string'&&Array.isArray(d.questions)&&d.questions.every((q:any)=>q&&typeof q.text==='string'&&typeof q.genre==='string'&&Array.isArray(q.options));}
 const validDate=(value:unknown):value is string=>typeof value==='string'&&!Number.isNaN(Date.parse(value));
 export function readQuizLibrary(saved:string|null,legacy:string|null,fallback:Deck):QuizLibrary{
- if(saved){const parsed=JSON.parse(saved);if(parsed.version!==1||!Array.isArray(parsed.quizzes)||!parsed.quizzes.length||parsed.quizzes.some((q:any)=>typeof q.id!=='string'||!isDraft(q.deck))||new Set(parsed.quizzes.map((q:SavedQuiz)=>q.id)).size!==parsed.quizzes.length)throw Error('Your saved quiz library could not be read. It has not been overwritten.');const addedAt=new Date().toISOString();const quizzes:SavedQuiz[]=includeStarter(parsed.quizzes.map((q:any)=>({id:q.id,deck:q.deck,...(validDate(q.createdAt)?{createdAt:q.createdAt}:{}),addedAt:validDate(q.addedAt)?q.addedAt:validDate(q.createdAt)?q.createdAt:addedAt,...(Number.isInteger(q.templateQuestionCount)&&q.templateQuestionCount>=0?{templateQuestionCount:q.templateQuestionCount}:{}),...(Number.isInteger(q.templateRevision)&&q.templateRevision>=1?{templateRevision:q.templateRevision}:{})})));return {version:1,quizzes,activeId:quizzes.some(q=>q.id===parsed.activeId)?parsed.activeId:quizzes[0].id};}
+ if(saved){const parsed=JSON.parse(saved);if(parsed.version!==1||!Array.isArray(parsed.quizzes)||parsed.quizzes.some((q:any)=>typeof q.id!=='string'||!isDraft(q.deck))||new Set(parsed.quizzes.map((q:SavedQuiz)=>q.id)).size!==parsed.quizzes.length)throw Error('Your saved quiz library could not be read. It has not been overwritten.');const addedAt=new Date().toISOString();const deletedIds=Array.isArray(parsed.deletedIds)?parsed.deletedIds.filter((id:unknown):id is string=>typeof id==='string'):[];const quizzes:SavedQuiz[]=includeStarter(parsed.quizzes.filter((q:SavedQuiz)=>!deletedIds.includes(q.id)).map((q:any)=>({id:q.id,deck:q.deck,...(validDate(q.createdAt)?{createdAt:q.createdAt}:{}),addedAt:validDate(q.addedAt)?q.addedAt:validDate(q.createdAt)?q.createdAt:addedAt,...(Number.isInteger(q.templateQuestionCount)&&q.templateQuestionCount>=0?{templateQuestionCount:q.templateQuestionCount}:{}),...(Number.isInteger(q.templateRevision)&&q.templateRevision>=1?{templateRevision:q.templateRevision}:{})})),deletedIds);return {version:1,quizzes,activeId:quizzes.some(q=>q.id===parsed.activeId)?parsed.activeId:quizzes[0]?.id||'',deletedIds};}
  const deck=legacy?JSON.parse(legacy):structuredClone(fallback);if(!isDraft(deck))throw Error('Your saved quiz could not be read. It has not been overwritten.');
  return {version:1,quizzes:includeStarter([{id:'original',deck,addedAt:new Date().toISOString()}]),activeId:'original'};
 }
 export function updateQuiz(library:QuizLibrary,id:string,deck:Deck):QuizLibrary{return {...library,quizzes:library.quizzes.map(q=>q.id===id?{...q,deck}:q)};}
+export function deleteQuiz(library:QuizLibrary,id:string):QuizLibrary{
+ if(!library.quizzes.some(q=>q.id===id))return library;
+ const quizzes=library.quizzes.filter(q=>q.id!==id);
+ return {...library,quizzes,activeId:library.activeId===id?quizzes[0]?.id||'':library.activeId,deletedIds:[...new Set([...(library.deletedIds||[]),id])]};
+}
