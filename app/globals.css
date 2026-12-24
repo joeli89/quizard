@@ -216,6 +216,7 @@ header>.header-right{margin-left:auto}
 .quiz-delete-link{background:transparent;color:#777;font-size:14px;padding:12px 4px;min-height:44px}
 .quiz-delete-link:hover{color:#e6a0a2}
 .quiz-empty{padding:35px 0;color:#999}
+.quiz-deleted{margin:-16px 0 24px;color:#91d7aa;font-size:14px}
 .delete-dialog p{overflow-wrap:anywhere}
 .delete-dialog-actions{display:flex;justify-content:flex-end;gap:12px}
 .delete-confirm{min-height:46px;padding:12px 20px;border:1px solid #a35258;border-radius:4px;background:#a35258;color:#fff;font-size:14px}
