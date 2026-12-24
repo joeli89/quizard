@@ -1,4 +1,5 @@
 import countries from './countries.json';
+import {gradeTwoAnswers} from './two-answer-grading';
 export type QuestionType='multiple'|'single'|'image'|'map'|'picture'|'closest'|'twoAnswers';
 export type Question={type?:QuestionType;genre:string;text:string;options:string[];correct:number;points?:number;acceptedAnswers?:string[];acceptedAnswers2?:string[];images?:string[];country?:string;imageUrl?:string;answerType?:'multiple'|'single';correctNumber?:number;unit?:string};
 export type Deck={title:string;seconds:number;questions:Question[]};
@@ -37,12 +38,9 @@ export function evaluateAnswer(q:Question,b:any):{choice:number,response:string|
  const type=q.type??'multiple';
  if(type==='twoAnswers'){
   if(!Array.isArray(b.answers)||b.answers.length!==2||b.answers.some((v:unknown)=>typeof v!=='string'||v.length>200))return null;
-  const names:string[]=b.answers.map((v:string)=>v.trim()),normalized=names.map(normalizeAnswer);
-  if(!normalized.some(Boolean))return null;
-  const first=(q.acceptedAnswers||[]).map(normalizeAnswer),second=(q.acceptedAnswers2||[]).map(normalizeAnswer);
-  const both=normalized[0]&&normalized[1]&&normalized[0]!==normalized[1]&&((first.includes(normalized[0])&&second.includes(normalized[1]))||(second.includes(normalized[0])&&first.includes(normalized[1])));
-  const one=normalized.some(name=>first.includes(name)||second.includes(name));
-  const correctCount=both?2:one?1:0;
+  const names:[string,string]=[b.answers[0].trim(),b.answers[1].trim()];
+  if(!names.some(Boolean))return null;
+  const correctCount=gradeTwoAnswers(q.acceptedAnswers||[],q.acceptedAnswers2||[],names).points;
   return {choice:-1,response:JSON.stringify(names),correct:correctCount===2,correctCount};
  }
  if(type==='closest'){

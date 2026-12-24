@@ -2,15 +2,16 @@
 import {useState} from 'react';
 import {Check} from 'lucide-react';
 import {CountryMap} from './country-map';
+import type {NameResult} from '../lib/two-answer-grading';
 function TwoAnswerFields({question:q,own,reveal,busy,onAnswer}:{question:any,own:any,reveal:boolean,busy:boolean,onAnswer:(answer:any)=>Promise<void>}){
  let saved:[string,string]=['',''];
  try{const parsed=JSON.parse(own?.response||'null');if(Array.isArray(parsed)&&parsed.length===2&&parsed.every(value=>typeof value==='string'))saved=[parsed[0],parsed[1]]}catch{}
  const [edited,setEdited]=useState<[string,string]|null>(null);
  const answers=edited??saved;
  const changed=answers[0]!==saved[0]||answers[1]!==saved[1];
- return <div className="single-answer two-answer-fields"><form onSubmit={async event=>{event.preventDefault();if(!reveal&&!busy&&answers.some(value=>value.trim())&&changed)await onAnswer({answers})}}>
-  <label>First person<input autoComplete="off" maxLength={200} value={answers[0]} disabled={reveal||busy} onChange={event=>setEdited([event.target.value,answers[1]])} placeholder="Name one person"/></label>
-  <label>Second person<input autoComplete="off" maxLength={200} value={answers[1]} disabled={reveal||busy} onChange={event=>setEdited([answers[0],event.target.value])} placeholder="Name the other"/></label>
+ const feedback=(part?:NameResult)=>part?.status==='correct'?'Correct · +1 point':part?.status==='typo'?'Spelling accepted · +1 point':part?.status==='incorrect'?'No point':'No answer';
+ return <div className={`single-answer two-answer-fields ${reveal?'is-revealed':''}`}><form onSubmit={async event=>{event.preventDefault();if(!reveal&&!busy&&answers.some(value=>value.trim())&&changed)await onAnswer({answers})}}>
+  {([0,1] as const).map(index=>{const part:NameResult|undefined=own?.parts?.[index];return <div className={`two-answer-field ${reveal?part?.status??'empty':''}`} key={index}><label>{index===0?'First person':'Second person'}<input autoComplete="off" maxLength={200} value={answers[index]} disabled={reveal||busy} onChange={event=>setEdited(index===0?[event.target.value,answers[1]]:[answers[0],event.target.value])} placeholder={index===0?'Name one person':'Name the other'}/></label>{reveal&&<p className="two-answer-feedback" role="status"><span aria-hidden="true">{part?.status==='correct'?'✓':part?.status==='typo'?'≈':part?.status==='incorrect'?'×':'–'}</span>{feedback(part)}{part?.status==='typo'&&<small>Correct spelling: {part.canonical}</small>}</p>}</div>})}
   {!reveal&&<button className="primary" disabled={busy||!answers.some(value=>value.trim())||!changed}>{own?'Update answer':'Submit answer'}</button>}
  </form>{reveal&&<p className="answer-reveal">Correct answers: <strong>{q.answerLabel}</strong></p>}</div>;
 }

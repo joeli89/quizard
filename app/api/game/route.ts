@@ -2,6 +2,7 @@ import { getStore } from '@netlify/blobs';
 import { createHash } from 'node:crypto';
 import { evaluateAnswer, publicQuestion, validateDeck, type Deck } from '../../../lib/quiz';
 import {closestScores} from '../../../lib/closest';
+import {gradeTwoAnswers} from '../../../lib/two-answer-grading';
 
 export const dynamic = 'force-dynamic';
 const store = () => getStore({name:'quiz-games',consistency:'strong'});
@@ -26,9 +27,15 @@ export async function GET(request:Request){
   const [players,answers]=await Promise.all([entries<Player>(playerPrefix(code)),entries<Answer>(answerPrefix(code))]);
   const current=answers.filter(a=>a.idx===r.idx);
   const own=current.find(a=>a.player===token);
+  const twoAnswerGrade=(answer:Answer)=>{
+   let names:[string,string]=['',''];
+   try{const parsed=JSON.parse(answer.response||'null');if(Array.isArray(parsed)&&parsed.length===2&&parsed.every(value=>typeof value==='string'))names=[parsed[0],parsed[1]]}catch{}
+   const q=r.deck.questions[answer.idx];
+   return gradeTwoAnswers(q.acceptedAnswers||[],q.acceptedAnswers2||[],names);
+  };
   const closestByQuestion=new Map<number,Map<string,number>>();
   r.deck.questions.forEach((q,i)=>{if(q.type==='closest'&&(r.phase==='finished'||r.phase==='reveal'&&i<=r.idx))closestByQuestion.set(i,closestScores(answers.filter(a=>a.idx===i),q.correctNumber!,players.length))});
-  const answerPoints=(a:Answer)=>closestByQuestion.get(a.idx)?.get(a.player)??a.points;
+  const answerPoints=(a:Answer)=>r.deck.questions[a.idx]?.type==='twoAnswers'?twoAnswerGrade(a).points:(closestByQuestion.get(a.idx)?.get(a.player)??a.points);
   const scores=new Map<string,number>();if(r.phase==='finished'||r.phase==='reveal')for(const a of answers)if(r.phase==='finished'||a.idx<=r.idx)scores.set(a.player,(scores.get(a.player)||0)+answerPoints(a));
   players.sort((a,b)=>(scores.get(b.id)||0)-(scores.get(a.id)||0)||a.name.localeCompare(b.name));
   const question=r.deck.questions[r.idx];
@@ -36,7 +43,7 @@ export async function GET(request:Request){
   return json({code,phase:r.phase,idx:r.idx,deadline:r.deadline,title:r.deck.title,total:r.deck.questions.length,
    roundNumber:r.deck.questions.slice(0,r.idx+1).reduce((n,q,i,a)=>n+(i===0||q.genre!==a[i-1].genre?1:0),0),
    players:players.map(p=>({id:createHash('sha256').update(p.id).digest('hex').slice(0,16),name:p.name,score:scores.get(p.id)||0,me:p.id===token,...(isHost?{answered:current.some(a=>a.player===p.id)}:{})})),
-   answered:current.length,own:own?{choice:own.choice,response:own.response,...(['reveal','finished'].includes(r.phase)?{points:answerPoints(own)}:{})}:null,
+   answered:current.length,own:own?{choice:own.choice,response:own.response,...(['reveal','finished'].includes(r.phase)?{points:answerPoints(own),...(question?.type==='twoAnswers'?{parts:twoAnswerGrade(own).parts}:{})}:{})}:null,
    isHost,closestResults,question:question?publicQuestion(question,['reveal','finished'].includes(r.phase)):null});
  }catch(error){console.error('Game read failed',error);return json({error:'Could not load the game. Please try again.'},500)}
 }
