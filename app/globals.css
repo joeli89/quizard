@@ -115,6 +115,7 @@ header>.header-right{margin-left:auto}
 .host-view .question-slide:has(.map-wrap),
 .host-view .question-slide:has(.host-image-answer){min-height:calc(100dvh - 98px);padding:0 0 120px}
 .host-view .question-slide .question-meta{flex:none}
+.host-view .question-content .question-meta{width:100%;min-height:0;justify-content:center;text-align:center;opacity:.7}
 .host-view .question-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;text-align:center}
 .host-view .question-content h1{margin:24px auto 40px}
 .host-view .question-content .answer-progress{width:min(850px,100%);text-align:left}
