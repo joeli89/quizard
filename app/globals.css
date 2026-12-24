@@ -228,6 +228,6 @@ header>.header-right{margin-left:auto}
 .quiz-share-link:hover,.quiz-back-link:hover{color:#fff}
 .quiz-share-link:disabled{opacity:.45;cursor:not-allowed}
 .quiz-back-link{margin-bottom:6px}
-.quiz-shared{margin:-16px 0 24px;color:#91d7aa;font-size:14px}
+.share-toast{position:fixed;top:calc(100px + env(safe-area-inset-top,0px));right:24px;z-index:30;display:flex;align-items:center;gap:10px;max-width:min(380px,calc(100vw - 32px));padding:13px 16px;border:1px solid #484848;border-radius:8px;background:#202020;color:#fff;box-shadow:0 14px 34px #0009;font-size:14px;line-height:1.4;animation:quiz-toast-in .2s ease-out both}.share-toast>span{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#91d7aa;color:#06170d;font-weight:700}@keyframes quiz-toast-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:600px){.share-toast{top:calc(95px + env(safe-area-inset-top,0px));right:16px}}@media(prefers-reduced-motion:reduce){.share-toast{animation:none}}
 .share-dialog input{font-size:14px;margin-bottom:22px}
 @media(max-width:600px){.quiz-card-actions>.quiz-share-link{flex:0 0 auto}.quiz-card-actions>.quiz-edit-link{flex:0 0 auto}}
