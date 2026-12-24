@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="850" viewBox="0 0 900 850">
+<rect width="900" height="850" fill="#101014"/>
+<text x="450" y="42" text-anchor="middle" fill="#aaa9b5" font-family="Arial,sans-serif" font-size="24">The same rule works across each row and column</text>
+<rect x="150" y="70" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="196" cy="116" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="254" cy="116" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="196" cy="174" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="254" cy="174" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<rect x="375" y="70" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="421" cy="116" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="479" cy="116" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="421" cy="174" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="479" cy="174" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<rect x="600" y="70" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="646" cy="116" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="704" cy="116" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="646" cy="174" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="704" cy="174" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<rect x="150" y="255" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="196" cy="301" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="254" cy="301" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="196" cy="359" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="254" cy="359" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<rect x="375" y="255" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="421" cy="301" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="479" cy="301" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="421" cy="359" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="479" cy="359" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<rect x="600" y="255" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="646" cy="301" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="704" cy="301" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="646" cy="359" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="704" cy="359" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<rect x="150" y="440" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="196" cy="486" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="254" cy="486" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="196" cy="544" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="254" cy="544" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<rect x="375" y="440" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="421" cy="486" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="479" cy="486" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="421" cy="544" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="479" cy="544" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<rect x="600" y="440" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<text x="675" y="540" text-anchor="middle" fill="#f8f8fb" font-family="Arial,sans-serif" font-size="82" font-weight="700">?</text>
+<rect x="27" y="660" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="73" cy="706" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="131" cy="706" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="73" cy="764" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="131" cy="764" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<text x="37" y="642" fill="#f8f8fb" font-family="Arial,sans-serif" font-size="35" font-weight="700">A</text>
+<rect x="249" y="660" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="295" cy="706" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="353" cy="706" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="295" cy="764" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="353" cy="764" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<text x="259" y="642" fill="#f8f8fb" font-family="Arial,sans-serif" font-size="35" font-weight="700">B</text>
+<rect x="471" y="660" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="517" cy="706" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="575" cy="706" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="517" cy="764" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<circle cx="575" cy="764" r="11" fill="none" stroke="#585866" stroke-width="3"/>
+<text x="481" y="642" fill="#f8f8fb" font-family="Arial,sans-serif" font-size="35" font-weight="700">C</text>
+<rect x="693" y="660" width="150" height="150" rx="21" fill="#202029" stroke="#666674" stroke-width="3"/>
+<circle cx="739" cy="706" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="797" cy="706" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="739" cy="764" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<circle cx="797" cy="764" r="11" fill="#c8a7ff" stroke="#e2d1ff" stroke-width="3"/>
+<text x="703" y="642" fill="#f8f8fb" font-family="Arial,sans-serif" font-size="35" font-weight="700">D</text>
+</svg>
