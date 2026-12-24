@@ -213,6 +213,8 @@ header>.header-right{margin-left:auto}
 .two-answer-field{min-width:0}
 .two-answer-fields.is-revealed input:disabled{opacity:1;color:#fff;-webkit-text-fill-color:#fff}
 .two-answer-field.correct input{border-color:#75bd91;background:#122019}
+.answer.incorrect{background:#4a171c;border-color:#e77c84;color:#fff;opacity:1}
+.answer.incorrect b{color:#ffc4c8}
 .two-answer-field.typo input{border-color:#d2b86b;background:#27220f}
 .two-answer-field.incorrect input{border-color:#c87e80;background:#251718}
 .two-answer-feedback{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:9px 0 0;font-size:14px;line-height:1.3}
