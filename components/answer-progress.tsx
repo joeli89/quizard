@@ -1,6 +1,6 @@
 'use client';
 import {Check} from 'lucide-react';
-export function AnswerProgress({players,answered}:{players:Array<{id:number;name:string;answered:boolean}>;answered:number}){
+export function AnswerProgress({players,answered}:{players:Array<{id:string;name:string;answered:boolean}>;answered:number}){
  const complete=players.length>0&&answered===players.length;
  return <section className={`answer-progress ${complete?'complete':''}`} aria-label="Team answer progress">
  <div className="progress-heading" role="status"><strong>{complete?'Everyone’s in!':`${answered} of ${players.length} answered`}</strong><span>{complete?'Ready for the next step':'Continue when ready · Unanswered = 0 points'}</span></div>

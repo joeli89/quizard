@@ -170,3 +170,28 @@ header>.header-right{margin-left:auto}
 .teamlist{display:flex;flex-direction:column;align-items:stretch;gap:0;list-style:none;padding:0;overflow-y:auto}
 .team{display:flex;align-items:baseline;gap:14px;width:100%;padding:12px 0;border-bottom:1px solid #262626;overflow-wrap:anywhere}
 .team>span{display:inline-block;flex:0 0 26px;color:#777;font-size:13px}
+
+/* Scores appear as each answer is revealed. The ranking keeps team rows mounted. */
+.player-score{display:flex;align-items:baseline;gap:14px;margin:-8px 0 28px;padding:15px 0;border-block:1px solid #333}
+.player-score>span{color:#aaa;font-size:14px}
+.player-score strong{font-size:36px;line-height:1;font-weight:600;animation:quiz-score-pop .45s cubic-bezier(.2,.8,.2,1) both}
+.player-score small{margin-left:auto;color:#bbb;font-size:14px}
+@keyframes quiz-score-pop{from{transform:scale(.82);opacity:.5}to{transform:scale(1);opacity:1}}
+.player-view .revealing .question-bottom{display:none}
+.live-leaderboard{width:min(700px,100%);margin:36px auto 24px;text-align:left}
+.live-leaderboard-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;color:#888;font-size:13px}
+.live-leaderboard-head .eyebrow{font-size:12px;color:#aaa}
+.live-leaderboard ol{position:relative;list-style:none;padding:0;margin:0;max-height:38dvh;overflow-y:auto;border-top:1px solid #333}
+.live-leaderboard li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:52px;padding:10px 12px;border-bottom:1px solid #303030;background:#080808}
+.live-leaderboard li.is-me{background:#191919}
+.live-rank{color:#888;font-size:14px}
+.live-name{min-width:0;overflow-wrap:anywhere;font-size:16px}
+.live-name small{margin-left:10px;color:#aaa;font-size:10px;letter-spacing:1px}
+.live-score{font-size:20px;font-weight:500;white-space:nowrap}
+.live-score small{color:#888;font-size:12px;font-weight:400}
+.host-view .revealing .question-content{justify-content:flex-start;padding-top:clamp(20px,5vh,70px)}
+.host-view .revealing .question-picture img,.host-view .revealing .host-image-answer{max-height:28dvh}
+.host-view .revealing .question-content>.map-wrap{max-width:min(600px,100%)}
+.host-view .revealing .live-leaderboard ol{max-height:30dvh}
+@media(max-width:600px){.player-score{flex-wrap:wrap;gap:8px 12px}.player-score strong{font-size:30px}.player-score small{font-size:12px}.live-leaderboard{margin-top:30px}.live-leaderboard ol{max-height:300px}.live-leaderboard li{grid-template-columns:25px minmax(0,1fr) auto;gap:10px;padding-inline:8px}.live-name{font-size:14px}.live-score{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.player-score strong{animation:none}}
