@@ -78,8 +78,9 @@ header>.header-right{margin-left:auto}
 .preview-message h1{font-size:48px}
 .preview-message .secondary{text-decoration:none}
 .site-brand{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;font-size:18px;font-weight:700;letter-spacing:-.5px;line-height:1;white-space:nowrap}
-.site-brand-image-wrap{display:block;position:relative;overflow:hidden;width:54px;height:54px;flex-shrink:0}
-.site-brand-image{position:absolute;top:0;left:-30px;width:170px;height:auto;max-width:none}
+.shell>header{min-height:100px;height:auto}
+.site-brand-image-wrap{display:block;width:56px;height:84px;flex-shrink:0}
+.site-brand-image{display:block;width:100%;height:100%;object-fit:contain}
 .genre-field{display:grid;gap:10px;font-size:14px}
 .genre-create{display:flex;flex-wrap:wrap;gap:8px}
 .genre-create input{flex:1 1 160px;min-width:0}
@@ -87,7 +88,7 @@ header>.header-right{margin-left:auto}
 .preview-brand{display:flex;align-items:center;gap:18px}
 .preview-brand>.eyebrow{font-size:11px;color:#888}
 .light-slide .site-brand-image-wrap,.is-round .site-brand-image-wrap{display:none}
-@media(max-width:600px){.site-brand{font-size:16px}.site-brand-image-wrap{width:46px;height:46px}.site-brand-image{left:-26px;width:145px}.preview-brand{gap:10px}}
+@media(max-width:600px){.shell>header{min-height:86px}.site-brand{font-size:16px}.site-brand-image-wrap{width:48px;height:72px}.preview-brand{gap:10px}}
 @media(max-width:390px){.site-brand>span:last-child{display:none}}
 @media(max-width:600px){.editor-head-actions{gap:4px}.preview-top{height:auto;min-height:66px;flex-wrap:wrap;padding-block:12px}.preview-top-actions{gap:12px}.preview-mode button{padding:7px}.preview-stage{padding:36px 24px 60px}.preview-question h1{font-size:38px}.preview-bottom{padding:12px 24px 17px}.preview-bottom .primary,.preview-bottom .secondary{min-width:0;padding:10px 14px}}
 
@@ -157,7 +158,7 @@ header>.header-right{margin-left:auto}
 @media(max-width:600px){.two-answer-fields form{grid-template-columns:1fr}.two-answer-fields form button{width:100%}}
 
 /* Keep the player controls clear of the phone chrome while scrolling. */
-.player-view.playing>header{position:sticky;top:0;z-index:12;background:#000;min-height:calc(64px + max(env(safe-area-inset-top),20px));height:auto;padding-top:max(env(safe-area-inset-top),20px)}
+.player-view.playing>header{position:sticky;top:0;z-index:12;background:#000;min-height:calc(84px + max(env(safe-area-inset-top),20px));height:auto;padding-top:max(env(safe-area-inset-top),20px)}
 .question-slide.slide-enter{animation:quiz-slide-fade .38s ease-out both}
 @keyframes quiz-slide-fade{from{opacity:0}to{opacity:1}}
 .player-view .question-slide{padding-bottom:48px}
