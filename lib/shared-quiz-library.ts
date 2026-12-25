@@ -2,6 +2,7 @@ import {getStore} from '@netlify/blobs';
 import {initial} from './default-deck';
 import {readQuizLibrary,deleteQuiz,type QuizLibrary,type SavedQuiz} from './quiz-library';
 import {validateDeck} from './quiz';
+import secondChristmasQuiz from '../big-christmas-quiz-second-helping.json';
 
 const key='library';
 const store=()=>getStore({name:'quiz-library',consistency:'strong'});
@@ -17,6 +18,13 @@ async function savedLibrary(){
   saved=await blobs.getWithMetadata(key,{type:'json'});
  }
  if(!saved)throw Error('Could not load shared quizzes.');
+ const newQuiz=secondChristmasQuiz.quizzes[0] as SavedQuiz;
+ const library=saved.data as QuizLibrary;
+ if(!library.quizzes.some(quiz=>quiz.id===newQuiz.id)&&!(library.deletedIds||[]).includes(newQuiz.id)){
+  await blobs.setJSON(key,{...library,quizzes:[...library.quizzes,newQuiz]},{onlyIfMatch:saved.etag});
+  saved=await blobs.getWithMetadata(key,{type:'json'});
+  if(!saved)throw Error('Could not load shared quizzes.');
+ }
  return saved;
 }
 

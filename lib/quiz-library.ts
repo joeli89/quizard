@@ -4,6 +4,7 @@ import quizThree from '../quiz-three.json';
 import quizFour from '../quiz-4.json';
 import quizFive from '../quiz-5.json';
 import bigChristmasQuiz from '../big-christmas-quiz.json';
+import secondChristmasQuiz from '../big-christmas-quiz-second-helping.json';
 export type SavedQuiz={id:string;deck:Deck;createdAt?:string;addedAt:string;templateQuestionCount?:number;templateRevision?:number};
 export type QuizLibrary={version:1;quizzes:SavedQuiz[];activeId:string;deletedIds?:string[]};
 export const LIBRARY_KEY='quiz-library-v1';
@@ -14,7 +15,7 @@ export function applyDeletedIds(library:QuizLibrary,deletedIds:string[]):QuizLib
  const quizzes=library.quizzes.filter(q=>!ids.includes(q.id));
  return {...library,quizzes,activeId:quizzes.some(q=>q.id===library.activeId)?library.activeId:quizzes[0]?.id||'',deletedIds:ids};
 }
-const starterQuizzes:SavedQuiz[]=[familyChallenge.quizzes[0],quizThree.quizzes[0],quizFour.quizzes[0],quizFive.quizzes[0],bigChristmasQuiz.quizzes[0]] as SavedQuiz[];
+const starterQuizzes:SavedQuiz[]=[familyChallenge.quizzes[0],quizThree.quizzes[0],quizFour.quizzes[0],quizFive.quizzes[0],bigChristmasQuiz.quizzes[0],secondChristmasQuiz.quizzes[0]] as SavedQuiz[];
 const includeStarter=(quizzes:SavedQuiz[],deletedIds:string[]=[])=>starterQuizzes.reduce((current,starter)=>{
  if(deletedIds.includes(starter.id))return current;
  const existing=current.find(q=>q.id===starter.id);

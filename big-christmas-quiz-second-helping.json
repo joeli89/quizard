@@ -1,0 +1,729 @@
+{
+  "version": 1,
+  "quizzes": [
+    {
+      "id": "287e653c-9289-4828-9c0d-723e206c6a30",
+      "deck": {
+        "title": "The Big Christmas Quiz 2026: Second Helping",
+        "seconds": 30,
+        "questions": [
+          {
+            "type": "multiple",
+            "genre": "General knowledge",
+            "text": "What is the main ingredient in marzipan?",
+            "options": [
+              "Hazelnuts",
+              "Almonds",
+              "Cashews",
+              "Pistachios"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "General knowledge",
+            "text": "Which instrument measures wind speed?",
+            "options": [
+              "Barometer",
+              "Anemometer",
+              "Hygrometer",
+              "Seismometer"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "General knowledge",
+            "text": "Which English city is nicknamed the Steel City?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "Sheffield"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "General knowledge",
+            "text": "What colour is an aircraft’s “black box” usually painted?",
+            "options": [
+              "Black",
+              "Red",
+              "Orange",
+              "Yellow"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "General knowledge",
+            "text": "What is the dot above a lowercase i or j called?",
+            "options": [
+              "Serif",
+              "Tittle",
+              "Umlaut",
+              "Tilde"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Verbal & Logic Reasoning",
+            "text": "If CAT becomes DBU by moving each letter forward one place, what does DOG become?",
+            "options": [
+              "EPH",
+              "CNE",
+              "EOG",
+              "FQI"
+            ],
+            "correct": 0,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "Verbal & Logic Reasoning",
+            "text": "What comes next in the sequence ACE, BDF, CEG, …?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "DFH"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Verbal & Logic Reasoning",
+            "text": "Which pair breaks the pattern: 3–9, 4–16, 5–25, 6–30?",
+            "options": [
+              "3–9",
+              "4–16",
+              "5–25",
+              "6–30"
+            ],
+            "correct": 3,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "Verbal & Logic Reasoning",
+            "text": "What word can be added before PLACE, WORK and FLY to make three new words?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "Fire"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Verbal & Logic Reasoning",
+            "text": "All daffins are wuggs. No wuggs are blue. Can a daffin be blue?",
+            "options": [
+              "Yes",
+              "No",
+              "Only some",
+              "There is not enough information"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "closest",
+            "genre": "Closest to",
+            "text": "How many miles is Earth’s circumference at the equator, approximately?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "correctNumber": 24901,
+            "unit": "miles",
+            "points": 1
+          },
+          {
+            "type": "closest",
+            "genre": "Closest to",
+            "text": "How long is the Channel Tunnel in total, in kilometres?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "correctNumber": 50.45,
+            "unit": "km",
+            "points": 1
+          },
+          {
+            "type": "closest",
+            "genre": "Closest to",
+            "text": "By international definition, how many metres are in one nautical mile?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "correctNumber": 1852,
+            "unit": "metres",
+            "points": 1
+          },
+          {
+            "type": "closest",
+            "genre": "Closest to",
+            "text": "At 20°C, approximately how fast does sound travel through dry air, in metres per second?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "correctNumber": 343,
+            "unit": "m/s",
+            "points": 1
+          },
+          {
+            "type": "closest",
+            "genre": "Closest to",
+            "text": "How many squares of all sizes are there on a standard 8 × 8 chessboard?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "correctNumber": 204,
+            "unit": "squares",
+            "points": 1
+          },
+          {
+            "type": "map",
+            "genre": "Geography",
+            "text": "Which country is home to the temple complex of Angkor Wat?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "country": "116",
+            "points": 1
+          },
+          {
+            "type": "map",
+            "genre": "Geography",
+            "text": "Which country would you visit to see the ancient city of Petra?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "country": "400",
+            "points": 1
+          },
+          {
+            "type": "map",
+            "genre": "Geography",
+            "text": "Which country is home to the blue-painted city of Chefchaouen?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "country": "504",
+            "points": 1
+          },
+          {
+            "type": "map",
+            "genre": "Geography",
+            "text": "In which country is the Salar de Uyuni salt flat?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "country": "068",
+            "points": 1
+          },
+          {
+            "type": "map",
+            "genre": "Geography",
+            "text": "Which country is home to the walled coastal city of Dubrovnik?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "country": "191",
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "In snooker, how many points is the blue ball worth?",
+            "options": [
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "Sports",
+            "text": "What is the highest possible three-dart checkout in darts?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "170",
+              "One hundred and seventy"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "In cricket, what does LBW stand for?",
+            "options": [
+              "Leg Before Wicket",
+              "Line Behind Wicket",
+              "Long Ball Wide",
+              "Leg Behind Wicket"
+            ],
+            "correct": 0,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "Sports",
+            "text": "In football, how many yards is the penalty spot from the goal line?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "12",
+              "12 yards",
+              "Twelve",
+              "Twelve yards"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Sports",
+            "text": "What is a perfect score in ten-pin bowling?",
+            "options": [
+              "250",
+              "300",
+              "350",
+              "360"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "History",
+            "text": "What was the name of the ship on which Charles Darwin sailed to the Galápagos?",
+            "options": [
+              "HMS Victory",
+              "HMS Beagle",
+              "HMS Endeavour",
+              "HMS Bounty"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "History",
+            "text": "Which monarch was on the English throne during the Great Fire of London?",
+            "options": [
+              "Charles I",
+              "Charles II",
+              "James II",
+              "William III"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "History",
+            "text": "Which Roman emperor ordered the wall built across northern England?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "Hadrian",
+              "Emperor Hadrian"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "History",
+            "text": "The Treaty of Versailles formally ended which war between Germany and the Allied Powers?",
+            "options": [
+              "The Napoleonic Wars",
+              "The First World War",
+              "The Second World War",
+              "The Crimean War"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "History",
+            "text": "Who was crowned King of England after the Battle of Hastings in 1066?",
+            "options": [
+              "Harold II",
+              "William I",
+              "William II",
+              "Henry I"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Music",
+            "text": "Which orchestral instrument traditionally sounds the tuning note before a concert?",
+            "options": [
+              "Oboe",
+              "Violin",
+              "Trumpet",
+              "Clarinet"
+            ],
+            "correct": 0,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "Music",
+            "text": "Which singer was born Stefani Germanotta?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "Lady Gaga",
+              "Gaga"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Music",
+            "text": "Which band released the album Rumours?",
+            "options": [
+              "ABBA",
+              "Fleetwood Mac",
+              "Queen",
+              "The Eagles"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "Music",
+            "text": "Who composed The Four Seasons?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "Antonio Vivaldi",
+              "Vivaldi"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Music",
+            "text": "What musical term means gradually getting louder?",
+            "options": [
+              "Decrescendo",
+              "Staccato",
+              "Crescendo",
+              "Legato"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Science & Tech",
+            "text": "Which gas makes up most of Earth’s atmosphere?",
+            "options": [
+              "Oxygen",
+              "Carbon dioxide",
+              "Nitrogen",
+              "Argon"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "Science & Tech",
+            "text": "Which element has the chemical symbol W?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "Tungsten",
+              "Wolfram"
+            ],
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Science & Tech",
+            "text": "What is the SI unit of electrical resistance?",
+            "options": [
+              "Volt",
+              "Watt",
+              "Ampere",
+              "Ohm"
+            ],
+            "correct": 3,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Science & Tech",
+            "text": "Which organ produces insulin?",
+            "options": [
+              "Liver",
+              "Pancreas",
+              "Kidney",
+              "Spleen"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Science & Tech",
+            "text": "What does RAM stand for in computing?",
+            "options": [
+              "Rapid Active Memory",
+              "Random Access Memory",
+              "Read Access Module",
+              "Remote Application Memory"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "picture",
+            "answerType": "multiple",
+            "genre": "Logos",
+            "text": "Which brand uses this icon?",
+            "options": [
+              "Depop",
+              "Vinted",
+              "Etsy",
+              "eBay"
+            ],
+            "correct": 1,
+            "imageUrl": "https://cdn.simpleicons.org/vinted/ffffff",
+            "points": 1
+          },
+          {
+            "type": "picture",
+            "answerType": "multiple",
+            "genre": "Logos",
+            "text": "Which brand uses this icon?",
+            "options": [
+              "Monzo",
+              "Revolut",
+              "Starling",
+              "Wise"
+            ],
+            "correct": 0,
+            "imageUrl": "https://cdn.simpleicons.org/monzo/ffffff",
+            "points": 1
+          },
+          {
+            "type": "picture",
+            "answerType": "multiple",
+            "genre": "Logos",
+            "text": "Which design tool uses this icon?",
+            "options": [
+              "Canva",
+              "Figma",
+              "Sketch",
+              "Adobe XD"
+            ],
+            "correct": 1,
+            "imageUrl": "https://cdn.simpleicons.org/figma/ffffff",
+            "points": 1
+          },
+          {
+            "type": "picture",
+            "answerType": "multiple",
+            "genre": "Logos",
+            "text": "Which film app uses this icon?",
+            "options": [
+              "IMDb",
+              "MUBI",
+              "Letterboxd",
+              "Rotten Tomatoes"
+            ],
+            "correct": 2,
+            "imageUrl": "https://cdn.simpleicons.org/letterboxd/ffffff",
+            "points": 1
+          },
+          {
+            "type": "picture",
+            "answerType": "multiple",
+            "genre": "Logos",
+            "text": "Which money-transfer company uses this icon?",
+            "options": [
+              "Wise",
+              "Monzo",
+              "PayPal",
+              "Western Union"
+            ],
+            "correct": 0,
+            "imageUrl": "https://cdn.simpleicons.org/wise/ffffff",
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Christmas on Screen",
+            "text": "In Home Alone, which city are the McCallisters flying to when they leave Kevin behind?",
+            "options": [
+              "Rome",
+              "London",
+              "Paris",
+              "New York"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Christmas on Screen",
+            "text": "Who plays Ebenezer Scrooge in The Muppet Christmas Carol?",
+            "options": [
+              "Michael Caine",
+              "Bill Murray",
+              "Hugh Grant",
+              "Tim Curry"
+            ],
+            "correct": 0,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Christmas on Screen",
+            "text": "Who plays the British Prime Minister in Love Actually?",
+            "options": [
+              "Colin Firth",
+              "Hugh Grant",
+              "Alan Rickman",
+              "Liam Neeson"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Christmas on Screen",
+            "text": "Who voices the Grinch in the 2018 animated film?",
+            "options": [
+              "Jim Carrey",
+              "Benedict Cumberbatch",
+              "Martin Freeman",
+              "David Tennant"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Christmas on Screen",
+            "text": "Which department store hires Kris Kringle in the 1947 film Miracle on 34th Street?",
+            "options": [
+              "Bloomingdale’s",
+              "Macy’s",
+              "Harrods",
+              "Saks Fifth Avenue"
+            ],
+            "correct": 1,
+            "points": 1
+          }
+        ]
+      },
+      "createdAt": "2026-12-25T19:52:15.403267Z",
+      "addedAt": "2026-12-25T19:52:15.403267Z",
+      "templateQuestionCount": 50,
+      "templateRevision": 1
+    }
+  ],
+  "activeId": "287e653c-9289-4828-9c0d-723e206c6a30"
+}
