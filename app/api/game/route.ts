@@ -4,11 +4,12 @@ import { evaluateAnswer, publicQuestion, validateDeck, type Deck } from '../../.
 import {closestScores} from '../../../lib/closest';
 import {gradeTwoAnswers} from '../../../lib/two-answer-grading';
 import {getSharedLibrary} from '../../../lib/shared-quiz-library';
+import {autoTransition,nextQuestionState,ROUND_HOLD_MS} from '../../../lib/auto-mode';
 
 export const dynamic = 'force-dynamic';
 const store = () => getStore({name:'quiz-games',consistency:'strong'});
 const json = (body:unknown,status=200) => Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
-type Room={code:string;host:string;deck:Deck;phase:string;idx:number;deadline:number};
+type Room={code:string;host:string;deck:Deck;phase:string;idx:number;deadline:number;autoMode?:boolean;autoAdvanceAt?:number};
 type Player={id:string;name:string};
 type Answer={player:string;idx:number;choice:number;response:string|null;points:number};
 const roomKey=(code:string)=>`rooms/${code}`;
@@ -24,8 +25,13 @@ export async function GET(request:Request){
  try{
   const url=new URL(request.url),code=(url.searchParams.get('code')||'').toUpperCase(),token=url.searchParams.get('token')||'';
   const saved=await room(code);if(!saved)return json({error:'Game not found. Check your code.'},404);
-  const r=saved.data as Room,isHost=token===r.host;
+  let r=saved.data as Room;const isHost=token===r.host;
   const [players,answers]=await Promise.all([entries<Player>(playerPrefix(code)),entries<Answer>(answerPrefix(code))]);
+  const auto=autoTransition(r,answers.filter(a=>a.idx===r.idx).length,players.length,Date.now(),r.deck.questions.map(q=>q.genre));
+  if(auto){
+   const result=await store().setJSON(roomKey(code),auto,{onlyIfMatch:saved.etag});
+   r=result.modified?auto:(await room(code))?.data as Room||r;
+  }
   const current=answers.filter(a=>a.idx===r.idx);
   const own=current.find(a=>a.player===token);
   const twoAnswerGrade=(answer:Answer)=>{
@@ -41,7 +47,7 @@ export async function GET(request:Request){
   players.sort((a,b)=>(scores.get(b.id)||0)-(scores.get(a.id)||0)||a.name.localeCompare(b.name));
   const question=r.deck.questions[r.idx];
   const closestResults=isHost&&r.phase==='reveal'&&question?.type==='closest'?current.map(a=>({name:players.find(p=>p.id===a.player)?.name||'Team',answer:a.response,points:answerPoints(a)})).sort((a,b)=>b.points-a.points||Math.abs(Number(a.answer)-question.correctNumber!)-Math.abs(Number(b.answer)-question.correctNumber!)):undefined;
-  return json({code,phase:r.phase,idx:r.idx,deadline:r.deadline,title:r.deck.title,total:r.deck.questions.length,
+  return json({code,phase:r.phase,idx:r.idx,deadline:r.deadline,autoMode:!!r.autoMode,autoAdvanceAt:r.autoAdvanceAt||0,title:r.deck.title,total:r.deck.questions.length,
    roundNumber:r.deck.questions.slice(0,r.idx+1).reduce((n,q,i,a)=>n+(i===0||q.genre!==a[i-1].genre?1:0),0),
    players:players.map(p=>({id:createHash('sha256').update(p.id).digest('hex').slice(0,16),name:p.name,score:scores.get(p.id)||0,me:p.id===token,...(isHost?{answered:current.some(a=>a.player===p.id)}:{})})),
    answered:current.length,own:own?{choice:own.choice,response:own.response,...(['reveal','finished'].includes(r.phase)?{points:answerPoints(own),...(question?.type==='twoAnswers'?{parts:twoAnswerGrade(own).parts}:{})}:{})}:null,
@@ -84,8 +90,15 @@ export async function POST(request:Request){
   }
   if(b.token!==r.host)return json({error:'Only the host can do that.'},403);
   if(b.phase!==r.phase||b.idx!==r.idx)return json({error:'The quiz has moved on. Please try again.'},409);
-  let {phase,idx,deadline}=r;
+  if(b.action==='auto-mode'){
+   if(typeof b.enabled!=='boolean')return json({error:'Choose whether auto mode is on or off.'},400);
+   const autoAdvanceAt=b.enabled&&r.phase==='round'?Date.now()+ROUND_HOLD_MS:0;
+   const result=await blobStore.setJSON(roomKey(code),{...r,autoMode:b.enabled,autoAdvanceAt},{onlyIfMatch:saved.etag});
+   return result.modified?json({ok:true}):json({error:'The quiz has moved on. Please try again.'},409);
+  }
+  let {phase,idx,deadline}=r,autoAdvanceAt=0,autoMode=r.autoMode;
   if(b.action==='back'){
+   autoMode=false;
    if(phase==='question'){
     if(idx===0||r.deck.questions[idx].genre!==r.deck.questions[idx-1].genre)phase='round';
     else idx--;
@@ -98,20 +111,18 @@ export async function POST(request:Request){
   }else if(b.action==='advance'){
    if(phase==='lobby'){
     if(!(await blobStore.list({prefix:playerPrefix(code)})).blobs.length)return json({error:'Wait for a team to join.'},409);
-    phase='round';deadline=0;
+    phase='round';deadline=0;autoAdvanceAt=autoMode?Date.now()+ROUND_HOLD_MS:0;
    }else if(phase==='round')phase='question';
    else if(phase==='question'){
-    if(idx+1<r.deck.questions.length){
-     if(r.deck.questions[idx].genre!==r.deck.questions[idx+1].genre)phase='round';
-     idx++;
-    }else{phase='review';idx=0;}
+    const next=nextQuestionState({...r,autoMode},r.deck.questions.map(q=>q.genre),Date.now());
+    phase=next.phase;idx=next.idx;autoAdvanceAt=next.autoAdvanceAt||0;
    }
    else if(phase==='review'){phase='reveal';idx=0;}
    else if(phase==='reveal'){if(idx+1<r.deck.questions.length)idx++;else phase='finished';}
    else if(phase==='leaderboard')phase='review';
    else return json({error:'The quiz has finished.'},409);
   }else return json({error:'Unknown action'},400);
-  const result=await blobStore.setJSON(roomKey(code),{...r,phase,idx,deadline},{onlyIfMatch:saved.etag});
+  const result=await blobStore.setJSON(roomKey(code),{...r,phase,idx,deadline,autoMode,autoAdvanceAt},{onlyIfMatch:saved.etag});
   if(!result.modified)return json({error:'The quiz has moved on. Please try again.'},409);
   return json({ok:true});
  }catch(error){console.error('Game request failed',error);return json({error:'Could not complete that. Please try again.'},500)}
