@@ -436,22 +436,9 @@
             "points": 1
           },
           {
-            "type": "multiple",
-            "genre": "Music",
-            "text": "Which orchestral instrument traditionally sounds the tuning note before a concert?",
-            "options": [
-              "Oboe",
-              "Violin",
-              "Trumpet",
-              "Clarinet"
-            ],
-            "correct": 0,
-            "points": 1
-          },
-          {
             "type": "single",
-            "genre": "Music",
-            "text": "Which singer was born Stefani Germanotta?",
+            "genre": "Connections",
+            "text": "What word can go before BOARD, LIGHT and FISH to make three familiar words?",
             "options": [
               "",
               "",
@@ -460,28 +447,43 @@
             ],
             "correct": 0,
             "acceptedAnswers": [
-              "Lady Gaga",
-              "Gaga"
+              "Star"
+            ],
+            "points": 1
+          },
+          {
+            "type": "single",
+            "genre": "Connections",
+            "text": "What word can go after CHRISTMAS, FAMILY and DECISION to make three familiar terms?",
+            "options": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "correct": 0,
+            "acceptedAnswers": [
+              "Tree"
             ],
             "points": 1
           },
           {
             "type": "multiple",
-            "genre": "Music",
-            "text": "Which band released the album Rumours?",
+            "genre": "Connections",
+            "text": "Which word names something used by a violin, a tennis racket and a kite?",
             "options": [
-              "ABBA",
-              "Fleetwood Mac",
-              "Queen",
-              "The Eagles"
+              "Ribbon",
+              "String",
+              "Wire",
+              "Elastic"
             ],
             "correct": 1,
             "points": 1
           },
           {
             "type": "single",
-            "genre": "Music",
-            "text": "Who composed The Four Seasons?",
+            "genre": "Connections",
+            "text": "Complete both words with the same three letters: RAIN___ and ___TIE.",
             "options": [
               "",
               "",
@@ -490,20 +492,19 @@
             ],
             "correct": 0,
             "acceptedAnswers": [
-              "Antonio Vivaldi",
-              "Vivaldi"
+              "Bow"
             ],
             "points": 1
           },
           {
             "type": "multiple",
-            "genre": "Music",
-            "text": "What musical term means gradually getting louder?",
+            "genre": "Connections",
+            "text": "Which word can mean part of a bank, a river and a tree?",
             "options": [
-              "Decrescendo",
-              "Staccato",
-              "Crescendo",
-              "Legato"
+              "Root",
+              "Current",
+              "Branch",
+              "Trunk"
             ],
             "correct": 2,
             "points": 1
@@ -722,7 +723,7 @@
       "createdAt": "2026-12-25T19:52:15.403267Z",
       "addedAt": "2026-12-25T19:52:15.403267Z",
       "templateQuestionCount": 50,
-      "templateRevision": 1
+      "templateRevision": 2
     }
   ],
   "activeId": "287e653c-9289-4828-9c0d-723e206c6a30"

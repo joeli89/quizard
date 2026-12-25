@@ -16,9 +16,17 @@ export function applyDeletedIds(library:QuizLibrary,deletedIds:string[]):QuizLib
  return {...library,quizzes,activeId:quizzes.some(q=>q.id===library.activeId)?library.activeId:quizzes[0]?.id||'',deletedIds:ids};
 }
 const starterQuizzes:SavedQuiz[]=[familyChallenge.quizzes[0],quizThree.quizzes[0],quizFour.quizzes[0],quizFive.quizzes[0],bigChristmasQuiz.quizzes[0],secondChristmasQuiz.quizzes[0]] as SavedQuiz[];
+export function upgradeSecondChristmasRound(existing:SavedQuiz,starter:SavedQuiz):SavedQuiz{
+ if(existing.id!==secondChristmasQuiz.quizzes[0].id||(existing.templateRevision??1)>=(starter.templateRevision??1))return existing;
+ const replacement=starter.deck.questions.filter(q=>q.genre==='Connections');
+ if(replacement.length!==5||existing.deck.questions.filter(q=>q.genre==='Music').length!==5)return existing;
+ let position=0;
+ return {...existing,templateRevision:starter.templateRevision,deck:{...existing.deck,questions:existing.deck.questions.map(q=>q.genre==='Music'?replacement[position++]:q)}};
+}
 const includeStarter=(quizzes:SavedQuiz[],deletedIds:string[]=[])=>starterQuizzes.reduce((current,starter)=>{
  if(deletedIds.includes(starter.id))return current;
- const existing=current.find(q=>q.id===starter.id);
+ const found=current.find(q=>q.id===starter.id);
+ const existing=found&&upgradeSecondChristmasRound(found,starter);
  if(!existing)return [...current,starter];
  const oldCount=existing.templateQuestionCount??starter.templateQuestionCount??0;
  const newCount=starter.templateQuestionCount??oldCount;
@@ -26,7 +34,7 @@ const includeStarter=(quizzes:SavedQuiz[],deletedIds:string[]=[])=>starterQuizze
  const newRevision=starter.templateRevision??1;
  const questions=existing.deck.questions.map(q=>starter.id===bigChristmasQuiz.quizzes[0].id&&oldRevision<2&&q.type==='map'&&q.country==='246'&&q.text==='Find Finland on the map.'?{...q,text:'Find the country known for saunas, Moomins and thousands of lakes.'}:q);
  const additions=newCount>oldCount?starter.deck.questions.slice(oldCount,newCount):[];
- if(!additions.length&&newRevision<=oldRevision)return current;
+ if(!additions.length&&newRevision<=oldRevision&&existing===found)return current;
  return current.map(q=>q.id===starter.id?{...q,templateQuestionCount:newCount,templateRevision:newRevision,deck:{...q.deck,questions:[...questions,...additions]}}:q);
 },quizzes);
 function isDraft(d:any):d is Deck{return !!d&&typeof d.title==='string'&&Array.isArray(d.questions)&&d.questions.every((q:any)=>q&&typeof q.text==='string'&&typeof q.genre==='string'&&Array.isArray(q.options));}
