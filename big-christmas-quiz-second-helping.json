@@ -436,54 +436,61 @@
             "points": 1
           },
           {
-            "type": "single",
-            "genre": "Connections",
-            "text": "What word can go before BOARD, LIGHT and FISH to make three familiar words?",
-            "options": [
-              "",
-              "",
-              "",
-              ""
-            ],
-            "correct": 0,
-            "acceptedAnswers": [
-              "Star"
-            ],
-            "points": 1
-          },
-          {
-            "type": "single",
-            "genre": "Connections",
-            "text": "What word can go after CHRISTMAS, FAMILY and DECISION to make three familiar terms?",
-            "options": [
-              "",
-              "",
-              "",
-              ""
-            ],
-            "correct": 0,
-            "acceptedAnswers": [
-              "Tree"
-            ],
-            "points": 1
-          },
-          {
             "type": "multiple",
-            "genre": "Connections",
-            "text": "Which word names something used by a violin, a tennis racket and a kite?",
+            "genre": "Food & Drink",
+            "text": "Which citrus fruit gives Earl Grey tea its distinctive flavour?",
             "options": [
-              "Ribbon",
-              "String",
-              "Wire",
-              "Elastic"
+              "Grapefruit",
+              "Bergamot",
+              "Yuzu",
+              "Lime"
             ],
             "correct": 1,
             "points": 1
           },
           {
+            "type": "multiple",
+            "genre": "Food & Drink",
+            "text": "Which pasta shape has a name meaning “little ears” in Italian?",
+            "options": [
+              "Farfalle",
+              "Orecchiette",
+              "Penne",
+              "Linguine"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Food & Drink",
+            "text": "Which fish is an ingredient in Lea & Perrins Worcestershire sauce?",
+            "options": [
+              "Sardines",
+              "Anchovies",
+              "Mackerel",
+              "Tuna"
+            ],
+            "correct": 1,
+            "points": 1
+          },
+          {
+            "type": "multiple",
+            "genre": "Food & Drink",
+            "text": "Which vegetable is NOT one of the three in a classic French mirepoix?",
+            "options": [
+              "Onion",
+              "Carrot",
+              "Leek",
+              "Celery"
+            ],
+            "correct": 2,
+            "points": 1
+          },
+          {
             "type": "single",
-            "genre": "Connections",
-            "text": "Complete both words with the same three letters: RAIN___ and ___TIE.",
+            "genre": "Food & Drink",
+            "text": "Eton mess traditionally combines strawberries and cream with what crisp ingredient?",
             "options": [
               "",
               "",
@@ -492,21 +499,10 @@
             ],
             "correct": 0,
             "acceptedAnswers": [
-              "Bow"
+              "Meringue",
+              "Meringues",
+              "Meringue pieces"
             ],
-            "points": 1
-          },
-          {
-            "type": "multiple",
-            "genre": "Connections",
-            "text": "Which word can mean part of a bank, a river and a tree?",
-            "options": [
-              "Root",
-              "Current",
-              "Branch",
-              "Trunk"
-            ],
-            "correct": 2,
             "points": 1
           },
           {
@@ -723,7 +719,7 @@
       "createdAt": "2026-12-25T19:52:15.403267Z",
       "addedAt": "2026-12-25T19:52:15.403267Z",
       "templateQuestionCount": 50,
-      "templateRevision": 2
+      "templateRevision": 3
     }
   ],
   "activeId": "287e653c-9289-4828-9c0d-723e206c6a30"

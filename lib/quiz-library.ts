@@ -17,11 +17,13 @@ export function applyDeletedIds(library:QuizLibrary,deletedIds:string[]):QuizLib
 }
 const starterQuizzes:SavedQuiz[]=[familyChallenge.quizzes[0],quizThree.quizzes[0],quizFour.quizzes[0],quizFive.quizzes[0],bigChristmasQuiz.quizzes[0],secondChristmasQuiz.quizzes[0]] as SavedQuiz[];
 export function upgradeSecondChristmasRound(existing:SavedQuiz,starter:SavedQuiz):SavedQuiz{
- if(existing.id!==secondChristmasQuiz.quizzes[0].id||(existing.templateRevision??1)>=(starter.templateRevision??1))return existing;
- const replacement=starter.deck.questions.filter(q=>q.genre==='Connections');
- if(replacement.length!==5||existing.deck.questions.filter(q=>q.genre==='Music').length!==5)return existing;
+ const oldRevision=existing.templateRevision??1;
+ if(existing.id!==secondChristmasQuiz.quizzes[0].id||oldRevision>=(starter.templateRevision??1))return existing;
+ const oldGenre=oldRevision<2?'Music':'Connections';
+ const replacement=starter.deck.questions.filter(q=>q.genre==='Food & Drink');
+ if(replacement.length!==5||existing.deck.questions.filter(q=>q.genre===oldGenre).length!==5)return existing;
  let position=0;
- return {...existing,templateRevision:starter.templateRevision,deck:{...existing.deck,questions:existing.deck.questions.map(q=>q.genre==='Music'?replacement[position++]:q)}};
+ return {...existing,templateRevision:starter.templateRevision,deck:{...existing.deck,questions:existing.deck.questions.map(q=>q.genre===oldGenre?replacement[position++]:q)}};
 }
 const includeStarter=(quizzes:SavedQuiz[],deletedIds:string[]=[])=>starterQuizzes.reduce((current,starter)=>{
  if(deletedIds.includes(starter.id))return current;
