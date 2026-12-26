@@ -17,13 +17,19 @@ export function applyDeletedIds(library:QuizLibrary,deletedIds:string[]):QuizLib
 }
 const starterQuizzes:SavedQuiz[]=[familyChallenge.quizzes[0],quizThree.quizzes[0],quizFour.quizzes[0],quizFive.quizzes[0],bigChristmasQuiz.quizzes[0],secondChristmasQuiz.quizzes[0]] as SavedQuiz[];
 export function upgradeSecondChristmasRound(existing:SavedQuiz,starter:SavedQuiz):SavedQuiz{
- const oldRevision=existing.templateRevision??1;
- if(existing.id!==secondChristmasQuiz.quizzes[0].id||oldRevision>=(starter.templateRevision??1))return existing;
- const oldGenre=oldRevision<2?'Music':'Connections';
+ if(existing.id!==secondChristmasQuiz.quizzes[0].id)return existing;
  const replacement=starter.deck.questions.filter(q=>q.genre==='Food & Drink');
- if(replacement.length!==5||existing.deck.questions.filter(q=>q.genre===oldGenre).length!==5)return existing;
- let position=0;
- return {...existing,templateRevision:starter.templateRevision,deck:{...existing.deck,questions:existing.deck.questions.map(q=>q.genre===oldGenre?replacement[position++]:q)}};
+ if(replacement.length!==5)return existing;
+ const oldRounds=[
+  {genre:'Music',texts:['Which orchestral instrument traditionally sounds the tuning note before a concert?','Which singer was born Stefani Germanotta?','Which band released the album Rumours?','Who composed The Four Seasons?','What musical term means gradually getting louder?']},
+  {genre:'Connections',texts:['What word can go before BOARD, LIGHT and FISH to make three familiar words?','What word can go after CHRISTMAS, FAMILY and DECISION to make three familiar terms?','Which word names something used by a violin, a tennis racket and a kite?','Complete both words with the same three letters: RAIN___ and ___TIE.','Which word can mean part of a bank, a river and a tree?']},
+ ];
+ const source=oldRounds.find(round=>{
+  const questions=existing.deck.questions.filter(q=>q.genre===round.genre);
+  return questions.length===5&&round.texts.every(text=>questions.some(q=>q.text===text));
+ });
+ if(!source)return existing;
+ return {...existing,templateRevision:starter.templateRevision,deck:{...existing.deck,questions:existing.deck.questions.map(q=>q.genre===source.genre?replacement[source.texts.indexOf(q.text)]:q)}};
 }
 const includeStarter=(quizzes:SavedQuiz[],deletedIds:string[]=[])=>starterQuizzes.reduce((current,starter)=>{
  if(deletedIds.includes(starter.id))return current;

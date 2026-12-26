@@ -1,5 +1,7 @@
 import {editorExpiry,sameOrigin} from '../../../lib/editor-access';
 import {changeSharedLibrary,getSharedLibrary,mergeBrowserLibrary,removeSharedQuiz,summarizeQuiz} from '../../../lib/shared-quiz-library';
+import {upgradeSecondChristmasRound} from '../../../lib/quiz-library';
+import secondChristmasQuiz from '../../../big-christmas-quiz-second-helping.json';
 import type {QuizLibrary,SavedQuiz} from '../../../lib/quiz-library';
 
 export const dynamic='force-dynamic';
@@ -40,9 +42,10 @@ export async function POST(request:Request){
   if(body.action==='save'){
    const quiz=body.quiz as SavedQuiz;
    if(!validQuiz(quiz))return json({error:'Quiz is incomplete or too large.'},400);
+   const updatedQuiz=upgradeSecondChristmasRound(quiz,secondChristmasQuiz.quizzes[0] as SavedQuiz);
    const library=await changeSharedLibrary(current=>{
     if(!current.quizzes.some(q=>q.id===quiz.id))throw Error('Quiz not found. Refresh the list.');
-    return {...current,quizzes:current.quizzes.map(q=>q.id===quiz.id?{...q,deck:quiz.deck}:q)};
+    return {...current,quizzes:current.quizzes.map(q=>q.id===quiz.id?{...q,deck:updatedQuiz.deck,templateRevision:updatedQuiz.templateRevision??q.templateRevision}:q)};
    });
    return json({quizzes:library.quizzes.map(summarizeQuiz)});
   }
